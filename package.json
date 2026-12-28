@@ -1,0 +1,26 @@
+{
+  "name": "osservatorio-astrofotografia",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smassy197/osservatorio-astrofotografia.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/smassy197/osservatorio-astrofotografia/issues"
+  },
+  "homepage": "https://github.com/smassy197/osservatorio-astrofotografia#readme",
+  "description": "",
+  "dependencies": {
+    "astro": "^7.3.8"
+  }
+}

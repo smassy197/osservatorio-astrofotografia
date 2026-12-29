@@ -25,53 +25,53 @@
           <span class="eyebrow">STAZIONE METEO BRESSER</span>
           <h2>Meteo in diretta</h2>
         </div>
-        <span class="status">● In aggiornamento</span>
+        <span class="status" id="status">● Connessione...</span>
       </div>
 
       <div class="weather-grid">
         <article class="weather-card main-card">
           <span>Temperatura esterna</span>
-          <strong>-- °C</strong>
+          <strong id="temperature">-- °C</strong>
           <small>Temperatura attuale</small>
         </article>
 
         <article class="weather-card">
           <span>Umidità</span>
-          <strong>-- %</strong>
+          <strong id="humidity">-- %</strong>
         </article>
 
         <article class="weather-card">
           <span>Pressione</span>
-          <strong>-- hPa</strong>
+          <strong id="pressure">-- hPa</strong>
         </article>
 
         <article class="weather-card">
           <span>Vento</span>
-          <strong>-- km/h</strong>
+          <strong id="wind">-- km/h</strong>
         </article>
 
         <article class="weather-card">
           <span>Raffica massima</span>
-          <strong>-- km/h</strong>
+          <strong id="gust">-- km/h</strong>
         </article>
 
         <article class="weather-card">
           <span>Direzione vento</span>
-          <strong>-- °</strong>
+          <strong id="direction">--</strong>
         </article>
 
         <article class="weather-card">
           <span>Punto di rugiada</span>
-          <strong>-- °C</strong>
+          <strong id="dewpoint">-- °C</strong>
         </article>
 
         <article class="weather-card">
           <span>Pioggia giornaliera</span>
-          <strong>-- mm</strong>
+          <strong id="rain">-- mm</strong>
         </article>
       </div>
 
-      <p class="updated">Dati in attesa di collegamento con la stazione meteo.</p>
+      <p class="updated" id="updated">In attesa dei dati meteorologici...</p>
     </section>
 
     <section class="allsky">
@@ -92,6 +92,79 @@
       </div>
     </section>
   </main>
+
+  <script>
+    const API = "https://osservatorio-meteo.scarzellam.workers.dev/api/weather";
+
+    function valore(dati, campo, decimali = 1) {
+      const numero = Number(dati[campo]);
+      return Number.isFinite(numero) ? numero.toFixed(decimali) : "--";
+    }
+
+    async function aggiornaMeteo() {
+      const status = document.getElementById("status");
+
+      try {
+        const risposta = await fetch(API, { cache: "no-store" });
+
+        if (!risposta.ok) {
+          throw new Error("HTTP " + risposta.status);
+        }
+
+        const json = await risposta.json();
+        const dati = json.data || json;
+
+        document.getElementById("temperature").textContent =
+          valore(dati, "outTemp_C") + " °C";
+
+        document.getElementById("humidity").textContent =
+          valore(dati, "outHumidity", 0) + " %";
+
+        document.getElementById("pressure").textContent =
+          valore(dati, "pressure_mbar", 1) + " hPa";
+
+        document.getElementById("wind").textContent =
+          valore(dati, "windSpeed_kph") + " km/h";
+
+        document.getElementById("gust").textContent =
+          valore(dati, "windGust_kph") + " km/h";
+
+        document.getElementById("direction").textContent =
+          valore(dati, "windDir", 0) + "°";
+
+        document.getElementById("dewpoint").textContent =
+          valore(dati, "dewpoint_C") + " °C";
+
+        document.getElementById("rain").textContent =
+          (Number.isFinite(Number(dati.dayRain_cm))
+            ? (Number(dati.dayRain_cm) * 10).toFixed(1)
+            : "--") + " mm";
+
+        status.textContent = "● In diretta";
+        status.style.color = "#62c98b";
+
+        if (json.last_update) {
+          const data = new Date(json.last_update * 1000);
+          document.getElementById("updated").textContent =
+            "Ultimo aggiornamento: " +
+            data.toLocaleString("it-IT");
+        } else {
+          document.getElementById("updated").textContent =
+            "Dati meteorologici aggiornati.";
+        }
+
+      } catch (errore) {
+        console.error("Errore meteo:", errore);
+        status.textContent = "● Connessione non disponibile";
+        status.style.color = "#e07878";
+        document.getElementById("updated").textContent =
+          "Impossibile recuperare i dati meteorologici.";
+      }
+    }
+
+    aggiornaMeteo();
+    setInterval(aggiornaMeteo, 60000);
+  </script>
 </body>
 </html>
 

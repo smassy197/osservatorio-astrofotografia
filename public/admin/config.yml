@@ -50,3 +50,26 @@ collections:
       - { label: Problemi e soluzioni, name: problemi, widget: markdown, required: false }
       - { label: Elaborazione con PixInsight, name: elaborazione, widget: markdown, required: false }
       - { label: Racconto della sessione, name: body, widget: markdown }
+
+  - name: laboratorio
+    label: Progetti del laboratorio
+    folder: src/content/laboratorio
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Titolo del progetto, name: title, widget: string }
+      - { label: Categoria, name: categoria, widget: string }
+      - { label: Data, name: date, widget: datetime }
+      - { label: Stato del progetto, name: stato, widget: string, required: false }
+      - { label: Descrizione breve, name: descrizione, widget: text, required: false }
+      - label: Fotografie del progetto
+        name: immagini
+        widget: list
+        required: false
+        field:
+          label: Fotografia
+          name: immagine
+          widget: image
+      - { label: Materiali e componenti, name: materiali, widget: markdown, required: false }
+      - { label: Sviluppo e funzionamento, name: body, widget: markdown }
+      - { label: Codice o documentazione, name: codice, widget: text, required: false }

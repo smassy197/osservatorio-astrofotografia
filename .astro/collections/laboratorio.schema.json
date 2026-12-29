@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stato": {
+      "type": "string"
+    },
+    "descrizione": {
+      "type": "string"
+    },
+    "immagini": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "materiali": {
+      "type": "string"
+    },
+    "codice": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "categoria",
+    "date"
+  ]
+}

@@ -43,4 +43,21 @@ const sessioni = defineCollection({
   }),
 });
 
-export const collections = { fotografie, sessioni };
+const laboratorio = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/laboratorio'
+  }),
+  schema: z.object({
+    title: z.string(),
+    categoria: z.string(),
+    date: z.coerce.date(),
+    stato: z.string().optional(),
+    descrizione: z.string().optional(),
+    immagini: z.array(z.string()).optional(),
+    materiali: z.string().optional(),
+    codice: z.string().optional(),
+  }),
+});
+
+export const collections = { fotografie, sessioni, laboratorio };

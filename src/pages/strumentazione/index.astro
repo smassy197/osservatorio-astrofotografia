@@ -1,0 +1,183 @@
+---
+import { getCollection } from 'astro:content';
+
+const strumenti = await getCollection('strumentazione');
+
+const elenco = strumenti.sort(
+  (a, b) => a.data.categoria.localeCompare(b.data.categoria)
+);
+---
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strumentazione | Osservatorio</title>
+  <meta name="description" content="La strumentazione utilizzata nel mio osservatorio astronomico." />
+</head>
+
+<body>
+  <header>
+    <a href="/">← Torna alla Home</a>
+    <h1>Strumentazione</h1>
+    <p>Telescopi, montature, camere, filtri e accessori del mio osservatorio.</p>
+  </header>
+
+  <main>
+    {elenco.length === 0 ? (
+      <p class="empty">Non ci sono ancora strumenti pubblicati.</p>
+    ) : (
+      <div class="equipment">
+        {elenco.map((strumento) => (
+          <article class="equipment-card">
+            <span class="category">{strumento.data.categoria}</span>
+            <h2>{strumento.data.title}</h2>
+
+            {strumento.data.modello && (
+              <p class="model">{strumento.data.modello}</p>
+            )}
+
+            {strumento.data.descrizione && (
+              <p class="description">{strumento.data.descrizione}</p>
+            )}
+
+            {strumento.data.immagini && strumento.data.immagini.length > 0 && (
+              <div class="equipment-images">
+                {strumento.data.immagini.map((immagine) => (
+                  <img src={immagine} alt={strumento.data.title} loading="lazy" />
+                ))}
+              </div>
+            )}
+
+            {strumento.data.specifiche && (
+              <div class="specifications">
+                <h3>Specifiche tecniche</h3>
+                {strumento.data.specifiche.split('\n').map((riga) => (
+                  <p>{riga}</p>
+                ))}
+              </div>
+            )}
+
+            {strumento.data.link && (
+              <a class="manufacturer-link" href={strumento.data.link} target="_blank" rel="noopener noreferrer">
+                Sito del produttore →
+              </a>
+            )}
+
+            {strumento.body && (
+              <div class="notes">
+                <strumento.render />
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    )}
+  </main>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #080e1b;
+      color: #e8edf7;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 24px 35px;
+    }
+
+    header > a {
+      color: #8ebaff;
+      text-decoration: none;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: #aab8ce;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 10px 24px 60px;
+    }
+
+    .equipment {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .equipment-card {
+      background: #111c30;
+      border: 1px solid #273650;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .category {
+      color: #8ebaff;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+    }
+
+    .model {
+      color: #aab8ce;
+    }
+
+    .description,
+    .notes {
+      color: #c1ccdc;
+      line-height: 1.6;
+    }
+
+    .equipment-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .equipment-images img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #273650;
+    }
+
+    .specifications {
+      margin-top: 20px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .specifications h3 {
+      color: #e8edf7;
+    }
+
+    .manufacturer-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #8ebaff;
+      text-decoration: none;
+    }
+  </style>
+</body>
+</html>

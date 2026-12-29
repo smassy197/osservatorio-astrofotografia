@@ -1,0 +1,243 @@
+
+---
+---
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meteo in diretta e immagini del cielo sopra il nostro osservatorio astronomico." />
+  <title>Osservatorio Live</title>
+</head>
+
+<body>
+  <main class="live">
+    <header class="intro">
+      <span class="eyebrow">OSSERVATORIO IN TEMPO REALE</span>
+      <h1>Osservatorio Live</h1>
+      <p>Le condizioni meteorologiche e il cielo sopra il nostro osservatorio.</p>
+    </header>
+
+    <section class="weather">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">STAZIONE METEO BRESSER</span>
+          <h2>Meteo in diretta</h2>
+        </div>
+        <span class="status">● In aggiornamento</span>
+      </div>
+
+      <div class="weather-grid">
+        <article class="weather-card main-card">
+          <span>Temperatura esterna</span>
+          <strong>-- °C</strong>
+          <small>Temperatura attuale</small>
+        </article>
+
+        <article class="weather-card">
+          <span>Umidità</span>
+          <strong>-- %</strong>
+        </article>
+
+        <article class="weather-card">
+          <span>Pressione</span>
+          <strong>-- hPa</strong>
+        </article>
+
+        <article class="weather-card">
+          <span>Vento</span>
+          <strong>-- km/h</strong>
+        </article>
+
+        <article class="weather-card">
+          <span>Raffica massima</span>
+          <strong>-- km/h</strong>
+        </article>
+
+        <article class="weather-card">
+          <span>Direzione vento</span>
+          <strong>-- °</strong>
+        </article>
+
+        <article class="weather-card">
+          <span>Punto di rugiada</span>
+          <strong>-- °C</strong>
+        </article>
+
+        <article class="weather-card">
+          <span>Pioggia giornaliera</span>
+          <strong>-- mm</strong>
+        </article>
+      </div>
+
+      <p class="updated">Dati in attesa di collegamento con la stazione meteo.</p>
+    </section>
+
+    <section class="allsky">
+      <span class="eyebrow">TELECAMERA ALL SKY</span>
+      <h2>Il cielo sopra l'osservatorio</h2>
+      <div class="media-placeholder">
+        <span>Immagine All Sky</span>
+        <small>In attesa del collegamento con Linux Mint</small>
+      </div>
+    </section>
+
+    <section class="timelapse">
+      <span class="eyebrow">OSSERVAZIONE DEL CIELO</span>
+      <h2>Ultimo timelapse</h2>
+      <div class="media-placeholder video-placeholder">
+        <span>Timelapse All Sky</span>
+        <small>Video non ancora disponibile</small>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
+<style>
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #101720;
+  color: #edf1f5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.live {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 55px 22px 80px;
+}
+
+.intro {
+  margin-bottom: 55px;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  opacity: 0.65;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  margin: 12px 0;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin: 10px 0 25px;
+}
+
+.intro p {
+  opacity: 0.7;
+  font-size: 1.05rem;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.status {
+  color: #b88632;
+  font-size: 0.85rem;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.weather-card {
+  padding: 23px;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff08;
+}
+
+.weather-card span {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.weather-card strong {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.main-card {
+  grid-column: span 2;
+}
+
+.main-card strong {
+  font-size: 2.8rem;
+}
+
+.weather-card small,
+.updated {
+  opacity: 0.6;
+}
+
+.updated {
+  margin-top: 20px;
+  font-size: 0.85rem;
+}
+
+.allsky,
+.timelapse {
+  margin-top: 65px;
+}
+
+.media-placeholder {
+  min-height: 350px;
+  background: #171d26;
+  border: 1px solid #ffffff20;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: white;
+  text-align: center;
+}
+
+.media-placeholder span {
+  font-size: 1.4rem;
+}
+
+.media-placeholder small {
+  opacity: 0.65;
+}
+
+.video-placeholder {
+  min-height: 260px;
+}
+
+@media (max-width: 700px) {
+  .weather-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .main-card {
+    grid-column: span 2;
+  }
+}
+</style>

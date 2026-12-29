@@ -1,0 +1,189 @@
+---
+import { getCollection } from 'astro:content';
+
+const codici = await getCollection('codici');
+
+const progetti = codici.sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+---
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codici e software | Osservatorio</title>
+  <meta name="description" content="Codici, software, script e progetti informatici dell'osservatorio." />
+</head>
+
+<body>
+  <header>
+    <a href="/">← Torna alla Home</a>
+    <h1>Codici e software</h1>
+    <p>Programmi, script, automazioni e strumenti sviluppati per l'osservatorio.</p>
+  </header>
+
+  <main>
+    {progetti.length === 0 ? (
+      <p class="empty">Non ci sono ancora progetti pubblicati.</p>
+    ) : (
+      <div class="projects">
+        {progetti.map((progetto) => (
+          <article class="project-card">
+            <span class="category">{progetto.data.categoria}</span>
+            <h2>{progetto.data.title}</h2>
+
+            <time datetime={progetto.data.date.toISOString()}>
+              {progetto.data.date.toLocaleDateString('it-IT')}
+            </time>
+
+            {progetto.data.descrizione && (
+              <p class="description">{progetto.data.descrizione}</p>
+            )}
+
+            {progetto.data.immagini && progetto.data.immagini.length > 0 && (
+            <div class="project-images">
+            {progetto.data.immagini.map((immagine) => (
+            <img src={immagine} alt={progetto.data.title} loading="lazy" />
+            ))}
+  </div>
+)}
+
+            {progetto.data.tecnologia && (
+              <p><strong>Tecnologia:</strong> {progetto.data.tecnologia}</p>
+            )}
+
+            <div class="links">
+              {progetto.data.github && (
+                <a href={progetto.data.github} target="_blank" rel="noopener noreferrer">
+                  Repository GitHub →
+                </a>
+              )}
+
+              {progetto.data.download && (
+                <a href={progetto.data.download} target="_blank" rel="noopener noreferrer">
+                  Scarica →
+                </a>
+              )}
+            </div>
+
+            <div class="documentation">
+              <progetto.render />
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </main>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #080e1b;
+      color: #e8edf7;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 24px 35px;
+    }
+
+    header > a {
+      color: #8ebaff;
+      text-decoration: none;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      color: #aab8ce;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 10px 24px 60px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      background: #111c30;
+      border: 1px solid #273650;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .category {
+      color: #8ebaff;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+    }
+
+    time {
+      color: #91a1b9;
+      font-size: 0.85rem;
+    }
+
+    .description {
+      color: #c1ccdc;
+      line-height: 1.6;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .links a {
+      color: #8ebaff;
+      text-decoration: none;
+    }
+
+    .documentation {
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+
+    .empty {
+      color: #aab8ce;
+    }
+
+    .project-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.project-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #273650;
+}
+  </style>
+</body>
+</html>

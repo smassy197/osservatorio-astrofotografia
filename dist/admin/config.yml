@@ -73,3 +73,48 @@ collections:
       - { label: Materiali e componenti, name: materiali, widget: markdown, required: false }
       - { label: Sviluppo e funzionamento, name: body, widget: markdown }
       - { label: Codice o documentazione, name: codice, widget: text, required: false }
+
+  - name: codici
+    label: Codici e software
+    folder: src/content/codici
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Nome del progetto, name: title, widget: string }
+      - { label: Categoria, name: categoria, widget: string }
+      - { label: Data, name: date, widget: datetime }
+      - { label: Descrizione breve, name: descrizione, widget: text, required: false }
+      - label: Screenshot del progetto
+        name: immagini
+        widget: list
+        required: false
+        field:
+          label: Immagine
+          name: immagine
+          widget: image
+      - { label: Linguaggio o tecnologia, name: tecnologia, widget: string, required: false }
+      - { label: Repository GitHub, name: github, widget: string, required: false }
+      - { label: Link per scaricare, name: download, widget: string, required: false }
+      - { label: Documentazione, name: body, widget: markdown }
+
+  - name: strumentazione
+    label: Strumentazione dell'osservatorio
+    folder: src/content/strumentazione
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Nome dello strumento, name: title, widget: string }
+      - { label: Categoria, name: categoria, widget: string }
+      - { label: Marca e modello, name: modello, widget: string, required: false }
+      - { label: Descrizione breve, name: descrizione, widget: text, required: false }
+      - label: Fotografie
+        name: immagini
+        widget: list
+        required: false
+        field:
+          label: Fotografia
+          name: immagine
+          widget: image
+      - { label: Specifiche tecniche, name: specifiche, widget: markdown, required: false }
+      - { label: Link del produttore, name: link, widget: string, required: false }
+      - { label: Note, name: body, widget: markdown, required: false }

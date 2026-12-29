@@ -60,4 +60,37 @@ const laboratorio = defineCollection({
   }),
 });
 
-export const collections = { fotografie, sessioni, laboratorio };
+const codici = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/codici'
+  }),
+  schema: z.object({
+    title: z.string(),
+    categoria: z.string(),
+    date: z.coerce.date(),
+    descrizione: z.string().optional(),
+    immagini: z.array(z.string()).optional(),
+    tecnologia: z.string().optional(),
+    github: z.string().optional(),
+    download: z.string().optional(),
+  }),
+});
+
+const strumentazione = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/strumentazione'
+  }),
+  schema: z.object({
+    title: z.string(),
+    categoria: z.string(),
+    modello: z.string().optional(),
+    descrizione: z.string().optional(),
+    immagini: z.array(z.string()).optional(),
+    specifiche: z.string().optional(),
+    link: z.string().optional(),
+  }),
+});
+
+export const collections = { fotografie, sessioni, laboratorio, codici, strumentazione };

@@ -27,4 +27,20 @@ const fotografie = defineCollection({
   }),
 });
 
-export const collections = { fotografie };
+const sessioni = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/sessioni'
+  }),
+  schema: z.object({
+    title: z.string(),
+    fotografia: z.string(),
+    date: z.coerce.date(),
+    preparazione: z.string().optional(),
+    acquisizione: z.string().optional(),
+    problemi: z.string().optional(),
+    elaborazione: z.string().optional(),
+  }),
+});
+
+export const collections = { fotografie, sessioni };

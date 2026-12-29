@@ -35,3 +35,18 @@ collections:
           - { label: RGB, name: rgb, widget: string, required: false }
           - { label: Tempo totale, name: totale, widget: string, required: false }
       - { label: Software, name: software, widget: string, required: false }
+
+  - name: sessioni
+    label: Diario di astrofotografia
+    folder: src/content/sessioni
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Titolo, name: title, widget: string }
+      - { label: Fotografia collegata, name: fotografia, widget: string }
+      - { label: Data della sessione, name: date, widget: datetime }
+      - { label: Preparazione e pianificazione, name: preparazione, widget: markdown, required: false }
+      - { label: Acquisizione, name: acquisizione, widget: markdown, required: false }
+      - { label: Problemi e soluzioni, name: problemi, widget: markdown, required: false }
+      - { label: Elaborazione con PixInsight, name: elaborazione, widget: markdown, required: false }
+      - { label: Racconto della sessione, name: body, widget: markdown }

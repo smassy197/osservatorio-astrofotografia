@@ -1,0 +1,30 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const fotografie = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/fotografie'
+  }),
+  schema: z.object({
+    title: z.string(),
+    oggetto: z.string(),
+    catalogo: z.string().optional(),
+    date: z.coerce.date(),
+    luogo: z.string().optional(),
+    telescopius: z.string().optional(),
+    image_url: z.string().optional(),
+    strumentazione: z.string().optional(),
+    acquisizione: z.object({
+      ha: z.string().optional(),
+      oiii: z.string().optional(),
+      sii: z.string().optional(),
+      luminanza: z.string().optional(),
+      rgb: z.string().optional(),
+      totale: z.string().optional(),
+    }).optional(),
+    software: z.string().optional(),
+  }),
+});
+
+export const collections = { fotografie };

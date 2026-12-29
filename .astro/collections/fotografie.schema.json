@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "oggetto": {
+      "type": "string"
+    },
+    "catalogo": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "luogo": {
+      "type": "string"
+    },
+    "telescopius": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "strumentazione": {
+      "type": "string"
+    },
+    "acquisizione": {
+      "type": "object",
+      "properties": {
+        "ha": {
+          "type": "string"
+        },
+        "oiii": {
+          "type": "string"
+        },
+        "sii": {
+          "type": "string"
+        },
+        "luminanza": {
+          "type": "string"
+        },
+        "rgb": {
+          "type": "string"
+        },
+        "totale": {
+          "type": "string"
+        }
+      }
+    },
+    "software": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "oggetto",
+    "date"
+  ]
+}

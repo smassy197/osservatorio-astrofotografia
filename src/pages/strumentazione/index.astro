@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 
 const strumenti = await getCollection('strumentazione');
+const author = "Massimiliano Scarzella";
 
 const elenco = strumenti.sort(
   (a, b) => a.data.categoria.localeCompare(b.data.categoria)
@@ -75,6 +76,13 @@ const elenco = strumenti.sort(
       </div>
     )}
   </main>
+
+  <footer>
+  <div>✦ MY OBSERVATORY</div>
+  <p>Astrofotografia · Tecnologia · Ricerca</p>
+  <p>© {new Date().getFullYear()} {author}</p>
+  <p><a href="/admin/">Area riservata</a></p>
+</footer>
 
   <style>
     * {
@@ -178,6 +186,25 @@ const elenco = strumenti.sort(
       color: #8ebaff;
       text-decoration: none;
     }
+
+    footer {
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 50px;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #79baff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
   </style>
 </body>
 </html>

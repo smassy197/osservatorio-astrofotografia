@@ -1,2 +1,4 @@
 /decap-proxy/
-node_modules/.cache/
+/.astro/
+/dist/
+/node_modules/

@@ -86,12 +86,14 @@
       <div class="image-container">
         <img
           id="allsky-image"
-          src="https://drive.google.com/uc?export=view&id=1TnrquWMJ-N8Z_caH_8Z9z5KZVt14F5RO"
+          src="https://drive.google.com/thumbnail?id=1TnrquWMJ-N8Z_caH_8Z9z5KZVt14F5RO&sz=w2000"
           alt="Ultima immagine All Sky dell'osservatorio"
           loading="eager"
         />
       </div>
-      <p class="media-caption">Ultima immagine disponibile</p>
+      <p id="foto-data" class="photo-date">
+  Ultima foto disponibile: caricamento...
+</p>
     </section>
 
     <section class="timelapse">
@@ -131,6 +133,24 @@
 
         const json = await risposta.json();
         const dati = json.data || json;
+        const fotoData = document.getElementById("foto-data");
+
+if (json.foto_aggiornata) {
+  const dataFoto = new Date(json.foto_aggiornata);
+
+  fotoData.textContent =
+    "Ultima foto disponibile: " +
+    dataFoto.toLocaleString("it-IT", {
+      timeZone: "Europe/Rome",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+} else {
+  fotoData.textContent = "Data dell'ultima foto non disponibile";
+}
 
         document.getElementById("temperature").textContent =
           valore(dati, "outTemp_C") + " °C";

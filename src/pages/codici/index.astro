@@ -1,10 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 const codici = await getCollection('codici');
 
-const progetti = codici.sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+const progetti = await Promise.all(
+  codici
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+    .map(async (progetto) => {
+      const { Content } = await render(progetto);
+      return { ...progetto, Content };
+    })
 );
 ---
 
@@ -68,9 +73,11 @@ const progetti = codici.sort(
               )}
             </div>
 
-            <div class="documentation">
-              <progetto.render />
-            </div>
+            {progetto.body && (
+              <div class="documentation">
+                <progetto.Content />
+              </div>
+            )}
           </article>
         ))}
       </div>

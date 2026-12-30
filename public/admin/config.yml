@@ -1,8 +1,11 @@
 local_backend: true
 
 backend:
-  name: git-gateway
+  name: github
+  repo: smassy197/osservatorio-astrofotografia
   branch: main
+  base_url: https://osservatorio-oauth.scarzellam.workers.dev
+  auth_endpoint: /auth
 
 media_folder: public/images/uploads
 public_folder: /images/uploads

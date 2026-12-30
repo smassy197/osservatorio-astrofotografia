@@ -82,20 +82,33 @@
     <section class="allsky">
       <span class="eyebrow">TELECAMERA ALL SKY</span>
       <h2>Il cielo sopra l'osservatorio</h2>
-      <div class="media-placeholder">
-        <span>Immagine All Sky</span>
-        <small>In attesa del collegamento con Linux Mint</small>
+
+      <div class="image-container">
+        <img
+          id="allsky-image"
+          src="https://drive.google.com/uc?export=view&id=1TnrquWMJ-N8Z_caH_8Z9z5KZVt14F5RO"
+          alt="Ultima immagine All Sky dell'osservatorio"
+          loading="eager"
+        />
       </div>
+      <p class="media-caption">Ultima immagine disponibile</p>
     </section>
 
     <section class="timelapse">
       <span class="eyebrow">OSSERVAZIONE DEL CIELO</span>
       <h2>Ultimo timelapse</h2>
-      <div class="media-placeholder video-placeholder">
-        <span>Timelapse All Sky</span>
-        <small>Video non ancora disponibile</small>
+
+      <div class="video-container">
+        <iframe
+          src="https://drive.google.com/file/d/1zNkQdnCuva0rBTw2YLuzZtMJTjhaAJ_8/preview"
+          title="Ultimo timelapse All Sky"
+          allow="autoplay"
+          allowfullscreen
+        ></iframe>
       </div>
+      <p class="media-caption">Ultimo timelapse disponibile</p>
     </section>
+
   </main>
 
   <script>
@@ -299,30 +312,39 @@ h2 {
   margin-top: 65px;
 }
 
-.media-placeholder {
-  min-height: 350px;
+.image-container,
+.video-container {
+  width: 100%;
+  overflow: hidden;
   background: #171d26;
   border: 1px solid #ffffff20;
   border-radius: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  color: white;
-  text-align: center;
 }
 
-.media-placeholder span {
-  font-size: 1.4rem;
+.image-container img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
-.media-placeholder small {
-  opacity: 0.65;
+.video-container {
+  position: relative;
+  aspect-ratio: 16 / 9;
 }
 
-.video-placeholder {
-  min-height: 260px;
+.video-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.media-caption {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  opacity: 0.6;
 }
 
 @media (max-width: 700px) {

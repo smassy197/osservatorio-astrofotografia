@@ -108,7 +108,9 @@
           allowfullscreen
         ></iframe>
       </div>
-      <p class="media-caption">Ultimo timelapse disponibile</p>
+      <p class="media-caption" id="timelapse-data">
+  Ultimo timelapse disponibile
+</p>
     </section>
 
   </main>
@@ -151,6 +153,26 @@ if (json.foto_aggiornata) {
 } else {
   fotoData.textContent = "Data dell'ultima foto non disponibile";
 }
+
+        const timelapseData = document.getElementById("timelapse-data");
+
+        if (json.timelapse_aggiornato) {
+          const dataTimelapse = new Date(json.timelapse_aggiornato);
+
+          timelapseData.textContent =
+            "Ultimo timelapse disponibile: " +
+            dataTimelapse.toLocaleString("it-IT", {
+              timeZone: "Europe/Rome",
+              day: "2-digit",
+              month: "2-digit",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            });
+        } else {
+          timelapseData.textContent =
+            "Data dell'ultimo timelapse non disponibile";
+        }
 
         document.getElementById("temperature").textContent =
           valore(dati, "outTemp_C") + " °C";

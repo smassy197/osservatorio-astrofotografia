@@ -99,7 +99,7 @@
   </main>
 
   <script>
-    const API = "https://osservatorio-meteo.scarzellam.workers.dev/api/weather";
+    const API = "https://script.google.com/macros/s/AKfycbxvxlK5bCEbf7ntMvRp10GIKmmpZHn5BGFqs__4Nqp6rjS5BO7Vop93e6a2wwsI6oQSJA/exec";
 
     function valore(dati, campo, decimali = 1) {
       const numero = Number(dati[campo]);
@@ -168,7 +168,7 @@
     }
 
     aggiornaMeteo();
-    setInterval(aggiornaMeteo, 60000);
+    setInterval(aggiornaMeteo, 20000);
   </script>
 </body>
 </html>

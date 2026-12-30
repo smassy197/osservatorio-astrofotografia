@@ -1,7 +1,12 @@
 
 ---
-const title = "Il mio Osservatorio";
+import site from "../data/site.json";
+
+const title = site.siteName;
 const author = "Massimiliano Scarzella";
+const tagline = site.tagline;
+const backgroundImage = site.backgroundImage;
+const heroBackground = backgroundImage || "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85";
 ---
 
 <html lang="it">
@@ -20,7 +25,7 @@ const author = "Massimiliano Scarzella";
   <header class="header">
     <a class="brand" href="/">
       <span class="brand-icon">✦</span>
-      <span>MY OBSERVATORY</span>
+      <span>{title}</span>
     </a>
 
     <nav>
@@ -36,7 +41,7 @@ const author = "Massimiliano Scarzella";
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" style={`--hero-background: url("${heroBackground}")`}>
       <div class="hero-content">
         <span class="eyebrow">ASTRONOMY · IMAGING · TECHNOLOGY</span>
 
@@ -126,8 +131,8 @@ const author = "Massimiliano Scarzella";
 
 
 <footer>
-  <div>✦ MY OBSERVATORY</div>
-  <p>Astrofotografia · Tecnologia · Ricerca</p>
+  <div>✦ {title}</div>
+  <p>{tagline}</p>
   <p>© {new Date().getFullYear()} {author}</p>
   <p><a href="/admin/">Area riservata</a></p>
 </footer>
@@ -207,7 +212,7 @@ const author = "Massimiliano Scarzella";
     background:
       linear-gradient(90deg, #080d18 5%, #080d18dd 45%, #080d1840 100%),
       linear-gradient(0deg, #080d18, transparent 35%),
-      url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85') center 45% / cover;
+      var(--hero-background) center 45% / cover;
   }
 
   .hero-content {

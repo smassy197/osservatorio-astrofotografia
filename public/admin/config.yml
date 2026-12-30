@@ -11,6 +11,18 @@ media_folder: public/images/uploads
 public_folder: /images/uploads
 
 collections:
+
+  - name: impostazioni
+    label: Impostazioni del sito
+    files:
+      - name: generale
+        label: Impostazioni generali
+        file: src/data/site.json
+        fields:
+          - { label: Nome del sito, name: siteName, widget: string }
+          - { label: Sottotitolo, name: tagline, widget: string }
+          - { label: Immagine di sfondo, name: backgroundImage, widget: image, required: false }
+
   - name: fotografie
     label: Fotografie astronomiche
     folder: src/content/fotografie

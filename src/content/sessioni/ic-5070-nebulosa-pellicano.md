@@ -33,7 +33,7 @@ problemi: >-
 
   Il sistema comprende una fascia riscaldante dedicata al cercatore, una resistenza per mantenere caldo lo specchio secondario e una ventola per favorire il raffreddamento dello specchio primario.
 
-  La gestione è affidata a uno script installato su un Raspberry Pi 3, che controlla anche altre apparecchiature dell'osservatorio, tra cui la stazione meteorologica Bresser e un sensore BME per il monitoraggio di temperatura, umidità e pressione atmosferica.
+  La gestione è affidata a uno script installato su un Raspberry Pi 3, che controlla anche altre apparecchiature dell'osservatorio, tra cui la stazione meteorologica Bresser e un sensore BME 280 per il monitoraggio di temperatura, umidità e pressione atmosferica.
 
   Un apposito driver permette inoltre di collegare questo sistema a NINA, integrandolo nella gestione automatizzata dell'osservatorio.
 

@@ -1,5 +1,5 @@
 ---
 title: Asi 120 MM
-categoria: Camera
+categoria: Autoguida
 modello: Asi
 ---

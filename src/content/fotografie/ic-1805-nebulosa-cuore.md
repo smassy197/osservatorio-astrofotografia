@@ -2,7 +2,7 @@
 title: IC 1805 - Nebulosa Cuore
 oggetto: Nebulosa Cuore
 catalogo: IC 1805
-date: 2026-12-29
+date: 2026-09-19T23:00:00.000+02:00
 luogo: Sorso, Sardegna
 telescopius: ""
 immagine: /images/uploads/ic1805.jpg

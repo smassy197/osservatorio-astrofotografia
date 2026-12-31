@@ -11,7 +11,7 @@ preparazione: >-
 
   Il confronto con il precedente sito osservativo, situato in una zona suburbana di Sassari e caratterizzato da un cielo Bortle 6, era evidente: a Sorso potevo finalmente lavorare sotto un cielo Bortle 4, decisamente più buio e favorevole alle riprese astronomiche.
 
-  Ho quindi deciso di tornare su questo soggetto, programmando una ripresa completa in banda stretta, con l'aggiunta di brevi acquisizioni RGB dedicate alle stelle.
+  Ho quindi deciso di tornare su questo soggetto, programmando una ripresa completa in banda stretta, con l'aggiunta di brevi acquisizioni RGB dedicate alle stelle. 
 acquisizione: >-
   Le riprese sono state effettuate tra il 31 luglio e il 15 agosto 2026,
   utilizzando il mio Sky-Watcher Newton 200/1000 mm e la camera monocromatica

@@ -1,99 +1,44 @@
 ---
 import site from "../../data/site.json";
 import Base from "../../layouts/Base.astro";
-import { getCollection, render } from 'astro:content';
+import { getCollection } from "astro:content";
 
 const sessioni = (await getCollection('sessioni')).sort((a, b) => b.data.date - a.data.date);
 const fotografie = await getCollection('fotografie');
-
-const schede = await Promise.all(
-  sessioni.map(async (sessione) => {
-    const risultato = await render(sessione);
-
-    const collegata = fotografie.find((foto) =>
-      foto.data.catalogo === sessione.data.fotografia ||
-      foto.data.oggetto === sessione.data.fotografia ||
-      foto.data.title === sessione.data.fotografia
-    );
-
-    return {
-      sessione,
-      Content: risultato.Content,
-      collegata
-    };
-  })
-);
+const trova = (nome) => fotografie.find((f) => [f.data.catalogo, f.data.oggetto, f.data.title].includes(nome));
+// Inizio del racconto, senza i simboli di formattazione
+const stralcio = (s) => {
+  const testo = (s.body || s.data.preparazione || "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/[#*_>`]/g, "")
+    .replace(/\s+/g, " ").trim();
+  return testo.length > 220 ? testo.slice(0, 220).replace(/\s+\S*$/, "") + "…" : testo;
+};
 ---
 
-<Base title={site.pagine.diario.titolo} heading={site.pagine.diario.titolo} intro={site.pagine.diario.testo} width="1000px">
-    {schede.length > 0 ? (
-      <section class="grid diary">
-        {schede.map(({ sessione, Content, collegata }) => (
-          <article class="card" id={sessione.id}>
-          {collegata && (
-          <a href={`/fotografie/${collegata.id}/`} style="float:right; width:min(180px,40%); margin:0 0 12px 20px; text-align:center; font-size:13px">
-          <img src={`/mini/${collegata.id}.webp`} alt={collegata.data.title} loading="lazy" onerror="this.remove()" />
-          Scopri la fotografia →
-          </a>
-          )}
-            <p class="meta">
-              {sessione.data.date.toLocaleDateString('it-IT')}
-            </p>
-
+<Base title={site.pagine.diario.titolo} heading={site.pagine.diario.titolo} intro={site.pagine.diario.testo} width="1100px">
+  {sessioni.length > 0 ? (
+    <section class="grid">
+      {sessioni.map((sessione) => {
+        const collegata = trova(sessione.data.fotografia);
+        return (
+          <article class="card">
+            {collegata && <img src={`/mini/${collegata.id}.webp`} alt={collegata.data.title} loading="lazy" onerror="this.remove()" />}
+            <p class="meta">{sessione.data.date.toLocaleDateString('it-IT')}</p>
             <h2>{sessione.data.title}</h2>
-
-            <p class="label">
-              Fotografia: {sessione.data.fotografia}
-            </p>
-
-            {sessione.data.preparazione && (
-              <section>
-                <h3>Preparazione e pianificazione</h3>
-                <p>{sessione.data.preparazione}</p>
-              </section>
-            )}
-
-            {sessione.data.acquisizione && (
-              <section>
-                <h3>Acquisizione</h3>
-                <p>{sessione.data.acquisizione}</p>
-              </section>
-            )}
-
-            {sessione.data.problemi && (
-              <section>
-                <h3>Problemi e soluzioni</h3>
-                <p>{sessione.data.problemi}</p>
-              </section>
-            )}
-
-            {sessione.data.elaborazione && (
-              <section>
-                <h3>Elaborazione con PixInsight</h3>
-                <p>{sessione.data.elaborazione}</p>
-              </section>
-            )}
-
-            {sessione.body?.trim() && (
-            <section class="description">
-            <h3>Racconto della sessione</h3>
-            <Content />
-            </section>
-            )}
-
-            
+            <p>{stralcio(sessione)}</p>
+            <a class="more" href={`/diario/${sessione.id}/`}>Leggi il racconto →</a>
           </article>
-        ))}
-      </section>
-    ) : (
-      <p class="empty">
-        Il diario di astrofotografia sarà presto disponibile.
-      </p>
-    )}
+        );
+      })}
+    </section>
+  ) : (
+    <p class="empty">Il diario di astrofotografia sarà presto disponibile.</p>
+  )}
 </Base>
 
 <style>
-  .diary { grid-template-columns: 1fr; }
-
-  section p { white-space: pre-line; }
+  .card > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 14px; }
 </style>

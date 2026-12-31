@@ -1,0 +1,62 @@
+---
+import site from "../../data/site.json";
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const sessioni = await getCollection('sessioni');
+  return sessioni.map((sessione) => ({ params: { id: sessione.id }, props: { sessione } }));
+}
+const { sessione } = Astro.props;
+const { Content } = await render(sessione);
+const fotografie = await getCollection('fotografie');
+const trova = (nome) => fotografie.find((f) => [f.data.catalogo, f.data.oggetto, f.data.title].includes(nome));
+const collegata = trova(sessione.data.fotografia);
+---
+
+<Base title={sessione.data.title} heading={sessione.data.title} intro={sessione.data.date.toLocaleDateString('it-IT')} image={collegata && `/mini/${collegata.id}.webp`} width="1000px">
+  <a class="more" href="/diario/">← Tutto il diario</a>
+  <article class="card">
+    {collegata && (
+      <a class="foto" href={`/fotografie/${collegata.id}/`}>
+        <img src={`/mini/${collegata.id}.webp`} alt={collegata.data.title} onerror="this.remove()" />
+        Scopri la fotografia →
+      </a>
+    )}
+    {sessione.data.preparazione && (
+      <section>
+        <h3>Preparazione e pianificazione</h3>
+        <p>{sessione.data.preparazione}</p>
+      </section>
+    )}
+    {sessione.data.acquisizione && (
+      <section>
+        <h3>Acquisizione</h3>
+        <p>{sessione.data.acquisizione}</p>
+      </section>
+    )}
+    {sessione.data.problemi && (
+      <section>
+        <h3>Problemi e soluzioni</h3>
+        <p>{sessione.data.problemi}</p>
+      </section>
+    )}
+    {sessione.data.elaborazione && (
+      <section>
+        <h3>Elaborazione con PixInsight</h3>
+        <p>{sessione.data.elaborazione}</p>
+      </section>
+    )}
+    {sessione.body?.trim() && (
+      <section>
+        <h3>Racconto della sessione</h3>
+        <Content />
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .foto { float: right; width: min(180px, 40%); margin: 0 0 12px 20px; text-align: center; font-size: 13px; }
+  section p { white-space: pre-line; }
+</style>

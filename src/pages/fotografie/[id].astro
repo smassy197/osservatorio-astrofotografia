@@ -90,7 +90,7 @@ const diarioCollegato = sessioni.find((s) =>
                 <p><strong>Software:</strong> {[foto.data.software].flat().join(", ")}</p>
               )}
               {diarioCollegato && (
-              <a class="more" href={`/diario/#${diarioCollegato.id}`}>
+              <a class="more" href={`/diario/${diarioCollegato.id}/`}>
               Leggi il racconto della sessione →
               </a>
               )}

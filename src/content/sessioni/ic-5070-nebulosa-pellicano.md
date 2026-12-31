@@ -1,5 +1,5 @@
 ---
-title: IC 5070 - Nebulosa Pellicano
+title: "IC 5070 - Nebulosa Pellicano: una tappa della mia crescita astrofotografica"
 fotografia: IC 5070 - Nebulosa Pellicano
 date: 2026-08-15T23:00:00.000+02:00
 preparazione: >-

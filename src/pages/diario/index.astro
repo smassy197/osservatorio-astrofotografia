@@ -68,9 +68,12 @@ const schede = await Promise.all(
               </section>
             )}
 
-            <div class="description">
-              <Content />
-            </div>
+            {sessione.body?.trim() && (
+            <section class="description">
+            <h3>Racconto della sessione</h3>
+            <Content />
+            </section>
+            )}
 
             {collegata && (
               <a class="more" href={`/fotografie/${collegata.id}/`}>

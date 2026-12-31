@@ -133,7 +133,7 @@ collections:
       - { label: Codice HTML Telescopius, name: telescopius, widget: text, required: false }
       - { label: "Carica la fotografia (leggera, max 2000 px)", name: immagine, widget: image, required: false }
       - { label: Link fotografia, name: image_url, widget: string, required: false }
-      - { label: "Telescopio e camera", name: strumentazione, widget: relation, collection: strumentazione, multiple: true, required: false, options_length: 100, search_fields: [title], value_field: title, display_fields: [title], filters: [{ field: categoria, values: [Telescopio, Camera, Montatura, Accessorio] }] }
+      - { label: "Telescopio e camera", name: strumentazione, widget: relation, collection: strumentazione, multiple: true, required: false, options_length: 100, search_fields: [title], value_field: title, display_fields: [title], filters: [{ field: categoria, values: [Telescopio, Camera, Ruota portafiltri, Correttore o riduttore, Montatura, Autoguida, Focheggiatore, Rotatore, Controllo e alimentazione, Accessorio] }] }
       - { label: "Filtri usati", name: filtri, widget: relation, collection: strumentazione, multiple: true, required: false, options_length: 100, search_fields: [title], value_field: title, display_fields: [title], filters: [{ field: categoria, values: [Filtro] }] }
       - label: Dati di acquisizione
         name: acquisizione
@@ -146,7 +146,7 @@ collections:
           - { label: Luminanza, name: luminanza, widget: string, required: false }
           - { label: RGB, name: rgb, widget: string, required: false }
           - { label: Tempo totale, name: totale, widget: string, required: false }
-      - { label: "Software", name: software, widget: relation, collection: strumentazione, multiple: true, required: false, options_length: 100, search_fields: [title], value_field: title, display_fields: [title], filters: [{ field: categoria, values: [Software] }] }
+      - { label: "Software", name: software, widget: relation, collection: strumentazione, multiple: true, required: false, options_length: 100, search_fields: [title], value_field: title, display_fields: [title], filters: [{ field: categoria, values: [Software acquisizione, Software elaborazione, Software] }] }
 
   - name: sessioni
     label: Diario di astrofotografia
@@ -216,7 +216,7 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: Nome dello strumento, name: title, widget: string }
-      - { label: Categoria, name: categoria, widget: select, options: [Telescopio, Camera, Montatura, Filtro, Accessorio, Software] }
+      - { label: Categoria, name: categoria, widget: select, options: [Telescopio, Camera, Ruota portafiltri, Correttore o riduttore, Montatura, Autoguida, Focheggiatore, Rotatore, Controllo e alimentazione, Accessorio, Filtro, Software acquisizione, Software elaborazione, Software] }
       - { label: Marca e modello, name: modello, widget: string, required: false }
       - { label: Descrizione breve, name: descrizione, widget: text, required: false }
       - label: Fotografie

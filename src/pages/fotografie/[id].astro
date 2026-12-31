@@ -35,7 +35,11 @@ const diarioCollegato = sessioni.find((s) =>
                 <p class="meta">Luogo: {foto.data.luogo}</p>
               )}
 
-              {foto.data.immagine && <img src={foto.data.immagine} alt={foto.data.title} />}
+              {foto.data.immagine && (
+              <a href={foto.data.immagine} target="_blank" title="Apri a grandezza piena">
+              <img src={foto.data.immagine} alt={foto.data.title} />
+              </a>
+              )}
 
               {!foto.data.immagine && foto.data.telescopius && (
                 <div class="telescopius" set:html={foto.data.telescopius} />

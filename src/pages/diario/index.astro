@@ -30,6 +30,12 @@ const schede = await Promise.all(
       <section class="grid diary">
         {schede.map(({ sessione, Content, collegata }) => (
           <article class="card" id={sessione.id}>
+          {collegata && (
+          <a href={`/fotografie/${collegata.id}/`} style="float:right; width:min(180px,40%); margin:0 0 12px 20px; text-align:center; font-size:13px">
+          <img src={`/mini/${collegata.id}.webp`} alt={collegata.data.title} loading="lazy" onerror="this.remove()" />
+          Scopri la fotografia →
+          </a>
+          )}
             <p class="meta">
               {sessione.data.date.toLocaleDateString('it-IT')}
             </p>
@@ -75,12 +81,7 @@ const schede = await Promise.all(
             </section>
             )}
 
-            {collegata && (
-            <a class="more" href={`/fotografie/${collegata.id}/`}>
-            <img src={`/mini/${collegata.id}.webp`} alt={collegata.data.title} width="180" loading="lazy" onerror="this.remove()" />
-            Scopri la fotografia →
-            </a>
-            )}
+            
           </article>
         ))}
       </section>

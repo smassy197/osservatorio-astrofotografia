@@ -53,8 +53,12 @@ const diarioCollegato = sessioni.find((s) =>
                 <Content />
               </div>
 
-              {foto.data.strumentazione && (
-                <p><strong>Strumentazione:</strong> {foto.data.strumentazione}</p>
+              {foto.data.strumentazione?.length > 0 && (
+                <p><strong>Strumentazione:</strong> {[foto.data.strumentazione].flat().join(", ")}</p>
+              )}
+
+              {foto.data.filtri?.length > 0 && (
+                <p><strong>Filtri:</strong> {[foto.data.filtri].flat().join(", ")}</p>
               )}
 
               {hasAcquisizione && (
@@ -82,8 +86,8 @@ const diarioCollegato = sessioni.find((s) =>
                 </div>
               )}
 
-              {foto.data.software && (
-                <p><strong>Software:</strong> {foto.data.software}</p>
+              {foto.data.software?.length > 0 && (
+                <p><strong>Software:</strong> {[foto.data.software].flat().join(", ")}</p>
               )}
               {diarioCollegato && (
               <a class="more" href={`/diario/#${diarioCollegato.id}`}>

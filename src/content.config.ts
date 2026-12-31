@@ -15,7 +15,8 @@ const fotografie = defineCollection({
     luogo: z.string().optional(),
     telescopius: z.string().optional(),
     image_url: z.string().optional(),
-    strumentazione: z.string().optional(),
+    strumentazione: z.union([z.string(), z.array(z.string())]).optional(),
+    filtri: z.union([z.string(), z.array(z.string())]).optional(),
     acquisizione: z.object({
       ha: z.string().optional(),
       oiii: z.string().optional(),
@@ -24,7 +25,7 @@ const fotografie = defineCollection({
       rgb: z.string().optional(),
       totale: z.string().optional(),
     }).optional(),
-    software: z.string().optional(),
+    software: z.union([z.string(), z.array(z.string())]).optional(),
   }),
 });
 

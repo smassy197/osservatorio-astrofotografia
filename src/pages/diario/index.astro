@@ -76,9 +76,10 @@ const schede = await Promise.all(
             )}
 
             {collegata && (
-              <a class="more" href={`/fotografie/${collegata.id}/`}>
-                Scopri la fotografia →
-              </a>
+            <a class="more" href={`/fotografie/${collegata.id}/`}>
+            <img src={`/mini/${collegata.id}.webp`} alt={collegata.data.title} width="180" loading="lazy" onerror="this.remove()" />
+            Scopri la fotografia →
+            </a>
             )}
           </article>
         ))}

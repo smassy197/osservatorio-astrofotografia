@@ -1,0 +1,95 @@
+---
+import site from "../data/site.json";
+const { title, heading, intro, description = intro, image, width = "1100px" } = Astro.props;
+const author = site.author;
+const menu = [["/fotografie/","Fotografie"],["/diario/","Diario"],["/laboratorio/","Laboratorio"],["/codici/","Codici e software"],["/strumentazione/","Strumentazione"],["/live/","Live"]];
+const anteprima = image || site.backgroundImage;
+const assoluto = (u) => (site.indirizzo ? new URL(u, site.indirizzo).href : u);
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+---
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <meta name="description" content={description} />
+  <title>{title ? `${title} | ${site.siteName}` : `${site.siteName} | Astrofotografia e tecnologia`}</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title || site.siteName} />
+  <meta property="og:description" content={description || site.tagline} />
+  {anteprima && <meta property="og:image" content={assoluto(anteprima)} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><span>✦</span> {site.siteName}</a>
+    <nav>{menu.map(([url, nome]) => <a href={url} aria-current={path === url ? "page" : undefined}>{nome}</a>)}</nav>
+  </header>
+  {heading && (
+    <div class="page-hero">
+      <p class="eyebrow">{site.siteName}</p>
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  )}
+  <main class={heading ? "page" : undefined} style={heading ? `max-width:${width}` : undefined}>
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div>✦ {site.siteName}</div>
+    <p>{site.tagline}</p>
+    <p>© {new Date().getFullYear()} {author}</p>
+    <p><a href="/admin/">Area riservata</a></p>
+  </footer>
+  <script>
+    const immagini = document.querySelectorAll<HTMLImageElement>("img[data-allsky]");
+    immagini.forEach((img) => {
+      const base = img.src;
+      setInterval(() => (img.src = base + (base.includes("?") ? "&" : "?") + "t=" + Date.now()), 60000);
+    });
+  </script>
+</body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { margin: 0; background: #080d18; color: #eaf0fa; font-family: Inter, Arial, sans-serif; }
+  a { color: #79baff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .site-header { min-height: 76px; padding: 12px 7%; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff12; }
+  .brand { color: #eaf0fa; font-size: 13px; font-weight: 800; letter-spacing: 2px; }
+  .brand span { color: #79baff; font-size: 22px; margin-right: 8px; }
+  .site-header nav { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 13px; }
+  .site-header nav a { color: #aab8ca; }
+  .site-header nav a:hover, .site-header nav a[aria-current] { color: #79baff; }
+  .page-hero { padding: 65px 7%; background: linear-gradient(90deg, #080d18, #17243b); border-bottom: 1px solid #253349; }
+  .page-hero h1 { font-size: clamp(36px, 6vw, 58px); letter-spacing: -2px; margin: 12px 0; }
+  .page-hero > p:last-child { color: #b4c0d0; line-height: 1.8; max-width: 650px; margin: 0; }
+  .eyebrow { color: #79baff; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+  .page { margin: 55px auto; padding: 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 22px; }
+  .card { background: #101a2a; border: 1px solid #253349; border-radius: 8px; padding: 28px; scroll-margin-top: 20px; line-height: 1.7; color: #b4c0d0; }
+  .card h2 { color: #eaf0fa; font-size: 23px; letter-spacing: -0.5px; line-height: 1.3; margin: 8px 0; }
+  .card h3 { color: #79baff; font-size: 16px; margin: 24px 0 8px; }
+  .label { color: #79baff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  .meta { color: #8d9cb0; font-size: 13px; }
+  .more { display: inline-block; margin-top: 20px; margin-right: 16px; font-size: 13px; font-weight: 700; }
+  .images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; margin: 22px 0; }
+  .card img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+  .empty { text-align: center; color: #9eacbf; }
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 22px; }
+  .thumb { display: flex; flex-direction: column; background: #101a2a; border: 1px solid #253349; border-radius: 8px; overflow: hidden; color: #eaf0fa; }
+  .thumb:hover { border-color: #79baff; text-decoration: none; }
+  .thumb img, .thumb > span { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: grid; place-items: center; font-size: 40px; color: #79baff; }
+  .thumb strong, .thumb small { padding: 0 16px; }
+  .thumb strong { padding-top: 12px; }
+  .thumb small { color: #9eacbf; padding-bottom: 14px; }
+  .site-footer { text-align: center; padding: 45px 20px; border-top: 1px solid #253349; color: #8d9cb0; font-size: 12px; line-height: 1.8; }
+  .site-footer div { color: #dce8f8; font-weight: 800; letter-spacing: 2px; }
+  @media (max-width: 550px) { .site-header, .page-hero { padding-left: 5%; padding-right: 5%; } .page { margin: 30px auto; padding: 0 15px; } .card { padding: 20px; } }
+</style>

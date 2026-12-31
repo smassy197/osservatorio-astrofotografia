@@ -1,30 +1,10 @@
-
 ---
+import site from "../../data/site.json";
+import Base from "../../layouts/Base.astro";
 ---
 
-<!DOCTYPE html>
-<html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Meteo in diretta e immagini del cielo sopra il nostro osservatorio astronomico." />
-  <title>Osservatorio Live</title>
-</head>
-
-<body>
-  <main class="live">
-
-    <nav class="navigation">
-      <a href="/">← Torna alla Home</a>
-    </nav>
-
-    <header class="intro">
-      <span class="eyebrow">OSSERVATORIO IN TEMPO REALE</span>
-      <h1>Osservatorio Live</h1>
-      <p>Le condizioni meteorologiche e il cielo sopra il nostro osservatorio.</p>
-    </header>
-
-    <section class="weather">
+<Base title={site.pagine.live.titolo} heading={site.pagine.live.titolo} intro={site.pagine.live.testo}>
+<section class="weather" data-api={site.live.api}>
       <div class="section-heading">
         <div>
           <span class="eyebrow">STAZIONE METEO BRESSER</span>
@@ -86,7 +66,8 @@
       <div class="image-container">
         <img
           id="allsky-image"
-          src="https://drive.google.com/thumbnail?id=1TnrquWMJ-N8Z_caH_8Z9z5KZVt14F5RO&sz=w2000"
+          data-allsky
+          src={site.live.allsky}
           alt="Ultima immagine All Sky dell'osservatorio"
           loading="eager"
         />
@@ -102,7 +83,7 @@
 
       <div class="video-container">
         <iframe
-          src="https://drive.google.com/file/d/1zNkQdnCuva0rBTw2YLuzZtMJTjhaAJ_8/preview"
+          src={site.live.timelapse}
           title="Ultimo timelapse All Sky"
           allow="autoplay"
           allowfullscreen
@@ -112,11 +93,10 @@
   Ultimo timelapse disponibile
 </p>
     </section>
+</Base>
 
-  </main>
-
-  <script>
-    const API = "https://script.google.com/macros/s/AKfycbxvxlK5bCEbf7ntMvRp10GIKmmpZHn5BGFqs__4Nqp6rjS5BO7Vop93e6a2wwsI6oQSJA/exec";
+<script>
+    const API = document.querySelector(".weather").dataset.api;
 
     function valore(dati, campo, decimali = 1) {
       const numero = Number(dati[campo]);
@@ -225,66 +205,10 @@ if (json.foto_aggiornata) {
     aggiornaMeteo();
     setInterval(aggiornaMeteo, 20000);
   </script>
-</body>
-</html>
 
-<style>
-:root {
-  color-scheme: dark;
-}
-
-body {
-  margin: 0;
-  background: #101720;
-  color: #edf1f5;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.live {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 35px 22px 80px;
-}
-
-.navigation {
-  margin-bottom: 35px;
-}
-
-.navigation a {
-  color: #a9c8e8;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: color 0.2s;
-}
-
-.navigation a:hover {
-  color: #ffffff;
-  text-decoration: underline;
-}
-
-.intro {
-  margin-bottom: 55px;
-}
-
-.eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  opacity: 0.65;
-}
-
-h1 {
-  font-size: clamp(2.3rem, 5vw, 3.5rem);
-  margin: 12px 0;
-}
-
-h2 {
+<style>h2 {
   font-size: 1.8rem;
   margin: 10px 0 25px;
-}
-
-.intro p {
-  opacity: 0.7;
-  font-size: 1.05rem;
 }
 
 .section-heading {
@@ -313,12 +237,12 @@ h2 {
 
 .weather-card {
   padding: 23px;
-  border: 1px solid #ffffff25;
-  border-radius: 12px;
+  border: 1px solid #253349;
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  background: #ffffff08;
+  background: #101a2a;
 }
 
 .weather-card span {
@@ -358,9 +282,9 @@ h2 {
 .video-container {
   width: 100%;
   overflow: hidden;
-  background: #171d26;
-  border: 1px solid #ffffff20;
-  border-radius: 14px;
+  background: #101a2a;
+  border: 1px solid #253349;
+  border-radius: 8px;
 }
 
 .image-container img {

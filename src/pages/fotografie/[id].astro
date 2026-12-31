@@ -1,0 +1,99 @@
+---
+import site from "../../data/site.json";
+import Base from "../../layouts/Base.astro";
+import { miniatura } from "../../data/foto.js";
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const fotografie = await getCollection('fotografie');
+  return fotografie.map((foto) => ({ params: { id: foto.id }, props: { foto } }));
+}
+const { foto } = Astro.props;
+const sessioni = await getCollection('sessioni');
+const { Content } = await render(foto);
+const acquisizione = foto.data.acquisizione;
+const hasAcquisizione = acquisizione && Object.values(acquisizione).some(Boolean);
+const diarioCollegato = sessioni.find((s) =>
+  [foto.data.title, foto.data.catalogo, foto.data.oggetto].includes(s.data.fotografia));
+---
+<Base title={foto.data.title} heading={foto.data.title} intro={foto.data.oggetto} image={miniatura(foto)} width="1000px">
+<a class="more" href="/fotografie/">← Tutte le fotografie</a>
+<article class="card" id={foto.id}>
+            <div>
+              <p class="label">{foto.data.oggetto}</p>
+              <h2>{foto.data.title}</h2>
+
+              {foto.data.catalogo && (
+                <p class="meta">Catalogo: {foto.data.catalogo}</p>
+              )}
+
+              <p class="meta">
+                {foto.data.date.toLocaleDateString('it-IT')}
+              </p>
+
+              {foto.data.luogo && (
+                <p class="meta">Luogo: {foto.data.luogo}</p>
+              )}
+
+              {foto.data.immagine && <img src={foto.data.immagine} alt={foto.data.title} />}
+
+              {!foto.data.immagine && foto.data.telescopius && (
+                <div class="telescopius" set:html={foto.data.telescopius} />
+              )}
+
+              {foto.data.image_url && (
+                <a class="more" href={foto.data.image_url} target="_blank" rel="noopener noreferrer">Apri la fotografia →</a>
+              )}
+
+              <div class="description">
+                <Content />
+              </div>
+
+              {foto.data.strumentazione && (
+                <p><strong>Strumentazione:</strong> {foto.data.strumentazione}</p>
+              )}
+
+              {hasAcquisizione && (
+                <div class="acquisition">
+                  <h3>Dati di acquisizione</h3>
+
+                  {foto.data.acquisizione.ha && (
+                    <p><strong>Ha:</strong> {foto.data.acquisizione.ha}</p>
+                  )}
+                  {foto.data.acquisizione.oiii && (
+                    <p><strong>OIII:</strong> {foto.data.acquisizione.oiii}</p>
+                  )}
+                  {foto.data.acquisizione.sii && (
+                    <p><strong>SII:</strong> {foto.data.acquisizione.sii}</p>
+                  )}
+                  {foto.data.acquisizione.luminanza && (
+                    <p><strong>Luminanza:</strong> {foto.data.acquisizione.luminanza}</p>
+                  )}
+                  {foto.data.acquisizione.rgb && (
+                    <p><strong>RGB:</strong> {foto.data.acquisizione.rgb}</p>
+                  )}
+                  {foto.data.acquisizione.totale && (
+                    <p><strong>Tempo totale:</strong> {foto.data.acquisizione.totale}</p>
+                  )}
+                </div>
+              )}
+
+              {foto.data.software && (
+                <p><strong>Software:</strong> {foto.data.software}</p>
+              )}
+              {diarioCollegato && (
+              <a class="more" href={`/diario/#${diarioCollegato.id}`}>
+              Leggi il racconto della sessione →
+              </a>
+              )}
+            </div>
+          </article>
+</Base>
+
+<style>
+  .telescopius { margin: 22px 0; }
+  :global(.telescopius img) { width: 100%; }
+  .acquisition { margin-top: 22px; padding: 16px; background: #18263c; border-radius: 8px; }
+  .acquisition h3 { margin-top: 0; }
+  .acquisition p { margin: 6px 0; }
+</style>

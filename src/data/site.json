@@ -1,5 +1,100 @@
 {
   "siteName": "IL MIO OSSERVATORIO",
   "tagline": "Astrofotografia",
-  "backgroundImage": "https://storage.telescopius.com/img/astrophotography/picture-91645b4903d30ac6e79f330117c71d24-original_jpg-5272x3926.jpg"
+  "backgroundImage": "https://storage.telescopius.com/img/astrophotography/picture-91645b4903d30ac6e79f330117c71d24-original_jpg-5272x3926.jpg",
+  "author": "Max Scarzella",
+  "hero": {
+    "title": "Esplorando\nl'universo.",
+    "text": "Astrofotografia, ricerca e innovazione tecnologica. Il racconto di un osservatorio, delle sue scoperte e delle idee che prendono forma sotto le stelle."
+  },
+  "intro": {
+    "eyebrow": "IL MIO OSSERVATORIO",
+    "title": "Oltre l'osservazione.",
+    "text": "Un luogo dove la passione per l'astronomia incontra la tecnologia, la sperimentazione e la voglia di costruire qualcosa di nuovo."
+  },
+  "chisono": {
+    "titolo": "Max Scarzella",
+    "testo": "Appassionato di osservazione del cielo."
+  },
+  "schede": [
+    {
+      "icona": "◉",
+      "etichetta": "01 / IMAGING",
+      "titolo": "Astrofotografia",
+      "testo": "Le immagini del cielo profondo, le nebulose e le galassie fotografate dal mio osservatorio.",
+      "testoLink": "Scopri le immagini",
+      "url": "/fotografie/"
+    },
+    {
+      "icona": "⌁",
+      "etichetta": "02 / JOURNAL",
+      "titolo": "Diario osservativo",
+      "testo": "Sessioni, esperimenti, elaborazioni e appunti delle notti trascorse sotto le stelle.",
+      "testoLink": "Leggi il diario",
+      "url": "/diario/"
+    },
+    {
+      "icona": "⚙",
+      "etichetta": "03 / INNOVATION",
+      "titolo": "Laboratorio",
+      "testo": "Invenzioni, modifiche, elettronica e automazioni progettate per il mio telescopio.",
+      "testoLink": "Entra nel laboratorio",
+      "url": "/laboratorio/"
+    },
+    {
+      "icona": "</>",
+      "etichetta": "04 / SOFTWARE",
+      "titolo": "Codici e software",
+      "testo": "Progetti open source, script, configurazioni e strumenti sviluppati per l'osservatorio.",
+      "testoLink": "Esplora i progetti",
+      "url": "/codici/"
+    },
+    {
+      "icona": "◌",
+      "etichetta": "05 / LIVE",
+      "titolo": "Osservatorio Live",
+      "testo": "Il cielo ripreso dall'All Sky e le condizioni meteorologiche rilevate dalla stazione Bresser.",
+      "testoLink": "Osserva in diretta",
+      "url": "/live/"
+    },
+    {
+      "icona": "⌖",
+      "etichetta": "06 / EQUIPMENT",
+      "titolo": "Strumentazione",
+      "testo": "Telescopio, montatura, camere, filtri e tutta la tecnologia del mio osservatorio.",
+      "testoLink": "Scopri gli strumenti",
+      "url": "/strumentazione/"
+    }
+  ],
+  "pagine": {
+    "fotografie": {
+      "titolo": "Astrofotografia",
+      "testo": "Un viaggio tra nebulose, galassie e meraviglie del cielo profondo."
+    },
+    "diario": {
+      "titolo": "Diario di astrofotografia",
+      "testo": "Il racconto delle mie sessioni di ripresa: preparazione, acquisizione, imprevisti e lavorazione delle immagini."
+    },
+    "laboratorio": {
+      "titolo": "Laboratorio",
+      "testo": "Idee, progetti, esperimenti e soluzioni tecniche per migliorare e automatizzare il mio osservatorio astronomico."
+    },
+    "codici": {
+      "titolo": "Codici e software",
+      "testo": "Programmi, script, automazioni e strumenti sviluppati per l'osservatorio."
+    },
+    "strumentazione": {
+      "titolo": "Strumentazione",
+      "testo": "Telescopi, montature, camere, filtri e accessori del mio osservatorio."
+    },
+    "live": {
+      "titolo": "Osservatorio Live",
+      "testo": "Le condizioni meteorologiche e il cielo sopra l'osservatorio."
+    }
+  },
+  "live": {
+    "api": "https://script.google.com/macros/s/AKfycbxvxlK5bCEbf7ntMvRp10GIKmmpZHn5BGFqs__4Nqp6rjS5BO7Vop93e6a2wwsI6oQSJA/exec",
+    "allsky": "https://drive.google.com/thumbnail?id=1TnrquWMJ-N8Z_caH_8Z9z5KZVt14F5RO&sz=w2000",
+    "timelapse": "https://drive.google.com/file/d/1zNkQdnCuva0rBTw2YLuzZtMJTjhaAJ_8/preview"
+  }
 }

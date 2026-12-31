@@ -7,6 +7,7 @@ const fotografie = defineCollection({
     base: './src/content/fotografie'
   }),
   schema: z.object({
+    immagine: z.string().optional(),
     title: z.string(),
     oggetto: z.string(),
     catalogo: z.string().optional(),

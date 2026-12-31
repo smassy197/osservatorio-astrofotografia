@@ -1,0 +1,13 @@
+---
+import { miniatura } from "../data/foto.js";
+const { foto } = Astro.props;
+---
+<div class="thumbs">
+  {foto.map((f) => (
+    <a class="thumb" href={`/fotografie/${f.id}/`}>
+      {miniatura(f) ? <img src={miniatura(f)} alt={f.data.title} loading="lazy" /> : <span>✦</span>}
+      <strong>{f.data.title}</strong>
+      <small>{f.data.oggetto}</small>
+    </a>
+  ))}
+</div>

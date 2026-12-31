@@ -1,8 +1,9 @@
-
 ---
+import site from "../../data/site.json";
+import Base from "../../layouts/Base.astro";
 import { getCollection, render } from 'astro:content';
 
-const progetti = await getCollection('laboratorio');
+const progetti = (await getCollection('laboratorio')).sort((a, b) => b.data.date - a.data.date);
 
 const schede = await Promise.all(
   progetti.map(async (progetto) => {
@@ -15,33 +16,14 @@ const schede = await Promise.all(
 );
 ---
 
-<html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
-  <meta name="description" content="Progetti tecnici, esperimenti e realizzazioni del mio osservatorio." />
-  <title>Laboratorio | Il mio Osservatorio</title>
-</head>
-
-<body>
-  <header class="hero">
-    <nav><a href="/">← Home</a></nav>
-    <p class="eyebrow">IL MIO OSSERVATORIO</p>
-    <h1>Laboratorio</h1>
-    <p class="intro">
-      Idee, progetti, esperimenti e soluzioni tecniche per migliorare
-      e automatizzare il mio osservatorio astronomico.
-    </p>
-  </header>
-
-  <main>
+<Base title={site.pagine.laboratorio.titolo} heading={site.pagine.laboratorio.titolo} intro={site.pagine.laboratorio.testo}>
     {schede.length > 0 ? (
-      <section class="projects">
+      <section class="grid">
         {schede.map(({ progetto, Content }) => (
-          <article class="project-card">
-            <p class="category">{progetto.data.categoria}</p>
+          <article class="card">
+            <p class="label">{progetto.data.categoria}</p>
             <h2>{progetto.data.title}</h2>
-            <p class="date">
+            <p class="meta">
               {progetto.data.date.toLocaleDateString('it-IT')}
             </p>
 
@@ -55,7 +37,7 @@ const schede = await Promise.all(
               <p class="description">{progetto.data.descrizione}</p>
             )}
             {progetto.data.immagini && progetto.data.immagini.length > 0 && (
-            <div class="project-images">
+            <div class="images">
             {progetto.data.immagini.map((immagine) => (
             <img src={immagine} alt={progetto.data.title} loading="lazy" />
             ))}
@@ -91,158 +73,8 @@ const schede = await Promise.all(
         I progetti del laboratorio saranno presto disponibili.
       </p>
     )}
-  </main>
-
-  <footer>
-    <p>© 2026 – Il mio Osservatorio</p>
-  </footer>
-</body>
+</Base>
 
 <style>
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    background: #080d18;
-    color: #e8edf7;
-    font-family: Arial, sans-serif;
-  }
-
-  .hero {
-    padding: 55px 8% 65px;
-    background: linear-gradient(90deg, #080d18, #17243b);
-    border-bottom: 1px solid #26334b;
-  }
-
-  nav a {
-    color: #a9c7ff;
-    text-decoration: none;
-  }
-
-  .eyebrow {
-    margin-top: 55px;
-    color: #83aefc;
-    letter-spacing: 3px;
-    font-size: 12px;
-  }
-
-  h1 {
-    font-size: clamp(36px, 6vw, 58px);
-    margin: 12px 0;
-  }
-
-  .intro {
-    color: #b6c1d5;
-    font-size: 18px;
-    max-width: 700px;
-    line-height: 1.6;
-  }
-
-  main {
-    max-width: 1100px;
-    margin: 55px auto;
-    padding: 0 24px;
-  }
-
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 28px;
-  }
-
-  .project-card {
-    background: #111b2d;
-    border: 1px solid #273650;
-    border-radius: 14px;
-    padding: 28px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
-  }
-
-  .category {
-    color: #83aefc;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 12px;
-  }
-
-  h2 {
-    font-size: 25px;
-    margin: 10px 0;
-  }
-
-  .date {
-    color: #91a0b8;
-    font-size: 14px;
-  }
-
-  .status {
-    color: #b6c1d5;
-    font-size: 14px;
-  }
-
-  .description,
-  .project-content {
-    color: #c4cede;
-    line-height: 1.7;
-  }
-
-  h3 {
-    color: #83aefc;
-    font-size: 17px;
-    margin-top: 25px;
-  }
-
-  .documentation {
-    margin-top: 22px;
-    font-size: 14px;
-  }
-
-  .documentation a {
-    display: block;
-    margin-top: 8px;
-    color: #a9c7ff;
-    text-decoration: none;
-  }
-
-  .empty {
-    text-align: center;
-    color: #aab6ca;
-  }
-
-  footer {
-    text-align: center;
-    padding: 30px;
-    border-top: 1px solid #26334b;
-    color: #8492a8;
-    font-size: 13px;
-  }
-
-  @media (max-width: 600px) {
-    .hero {
-      padding: 35px 22px 45px;
-    }
-
-    main {
-      margin: 30px auto;
-      padding: 0 15px;
-    }
-  }
-
-  .project-images {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
-  margin: 22px 0;
-}
-
-.project-images img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
+  .project-content p { white-space: pre-line; }
 </style>
-</html>

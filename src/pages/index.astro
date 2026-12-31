@@ -1,64 +1,29 @@
-
 ---
+import Base from "../layouts/Base.astro";
 import site from "../data/site.json";
+import Miniature from "../layouts/Miniature.astro";
+import { getCollection } from "astro:content";
+import { perData } from "../data/foto.js";
 
-const title = site.siteName;
-const author = "Massimiliano Scarzella";
-const tagline = site.tagline;
+const author = site.author;
+const ultime = (await getCollection("fotografie")).sort(perData).slice(0, 3);
 const backgroundImage = site.backgroundImage;
 const heroBackground = backgroundImage || "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85";
 ---
 
-<html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080d18" />
-  <meta name="description" content="Astrofotografia, osservazioni astronomiche, tecnologia e progetti per il mio osservatorio." />
-  <title>{title} | Astrofotografia e tecnologia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-</head>
-
-<body>
-  <header class="header">
-    <a class="brand" href="/">
-      <span class="brand-icon">✦</span>
-      <span>{title}</span>
-    </a>
-
-    <nav>
-    <a href="/fotografie/">Fotografie</a>
-    <a href="/diario/">Diario</a>
-    <a href="/laboratorio/">Laboratorio</a>
-    <a href="/codici/">Codici e software</a>
-    <a href="/strumentazione/">Strumentazione</a>
-    <a href="/live">Live</a>
-    </nav>
-
-    <button class="language" aria-label="Change language">IT / EN</button>
-  </header>
-
-  <main>
+<Base description="Astrofotografia, osservazioni astronomiche, tecnologia e progetti per il mio osservatorio.">
     <section class="hero" style={`--hero-background: url("${heroBackground}")`}>
       <div class="hero-content">
-        <span class="eyebrow">ASTRONOMY · IMAGING · TECHNOLOGY</span>
-
-        <h1>Esplorando<br />l'universo.</h1>
-
-        <p>
-          Astrofotografia, ricerca e innovazione tecnologica.
-          Il racconto di un osservatorio, delle sue scoperte
-          e delle idee che prendono forma sotto le stelle.
-        </p>
+        <span class="eyebrow">{site.tagline}</span>
+        <h1>{site.hero.title}</h1>
+        <p>{site.hero.text}</p>
 
         <div class="hero-actions">
-          <a href="#fotografie" class="button primary">
-            Esplora le fotografie →
+          <a href="/fotografie/" class="button primary">
+            {site.hero.primo || "Esplora le fotografie"} →
           </a>
-          <a href="#laboratorio" class="button secondary">
-            Il laboratorio
+          <a href="/laboratorio/" class="button secondary">
+            {site.hero.secondo || "Il laboratorio"}
           </a>
         </div>
 
@@ -68,142 +33,49 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
       </div>
     </section>
 
-    <section class="intro">
-      <span class="eyebrow">IL MIO OSSERVATORIO</span>
-      <h2>Oltre l'osservazione.</h2>
-      <p>
-        Un luogo dove la passione per l'astronomia incontra
-        la tecnologia, la sperimentazione e la voglia di
-        costruire qualcosa di nuovo.
-      </p>
+    <a class="live-mini box" href="/live/">
+      <img data-allsky src={site.live.allsky} alt="Ultima immagine della camera All Sky" />
+      <span><strong>● Il cielo in diretta</strong><br />Guarda la All Sky e il meteo dell'osservatorio →</span>
+    </a>
+
+    <section class="intro box">
+      <span class="eyebrow">{site.intro.eyebrow}</span>
+      <h2>{site.intro.title}</h2>
+      <p>{site.intro.text}</p>
     </section>
+
+    {ultime.length > 0 && (
+      <section class="ultime box">
+        <h2>Ultime fotografie</h2>
+        <Miniature foto={ultime} />
+      </section>
+    )}
 
     <section class="sections">
-      <article id="fotografie" class="section-card">
-        <span class="card-icon">◉</span>
-        <span class="eyebrow">01 / IMAGING</span>
-        <h2>Astrofotografia</h2>
-        <p>Le immagini del cielo profondo, le nebulose e le galassie fotografate dal mio osservatorio.</p>
-        <a href="/fotografie/">Scopri le immagini →</a>
-      </article>
-
-      <article id="diario" class="section-card">
-        <span class="card-icon">⌁</span>
-        <span class="eyebrow">02 / JOURNAL</span>
-        <h2>Diario osservativo</h2>
-        <p>Sessioni, esperimenti, elaborazioni e appunti delle notti trascorse sotto le stelle.</p>
-        <a href="/diario/">Leggi il diario →</a>
-      </article>
-
-      <article id="laboratorio" class="section-card">
-        <span class="card-icon">⚙</span>
-        <span class="eyebrow">03 / INNOVATION</span>
-        <h2>Laboratorio</h2>
-        <p>Invenzioni, modifiche, elettronica e automazioni progettate per il mio telescopio.</p>
-        <a href="/laboratorio/">Entra nel laboratorio →</a>
-      </article>
-
-      <article class="section-card">
-        <span class="card-icon">&lt;/&gt;</span>
-        <span class="eyebrow">04 / SOFTWARE</span>
-        <h2>Codici e software</h2>
-        <p>Progetti open source, script, configurazioni e strumenti sviluppati per l'osservatorio.</p>
-        <a href="/codici/">Esplora i progetti →</a>
-      </article>
-
-      <article id="live" class="section-card">
-        <span class="card-icon">◌</span>
-        <span class="eyebrow">05 / LIVE</span>
-        <h2>Osservatorio Live</h2>
-        <p>Il cielo ripreso dall'All Sky e le condizioni meteorologiche rilevate dalla stazione Bresser.</p>
-        <a href="/live/">Osserva in diretta →</a>
-      </article>
-
-      <article class="section-card">
-        <span class="card-icon">⌖</span>
-        <span class="eyebrow">06 / EQUIPMENT</span>
-        <h2>Strumentazione</h2>
-        <p>Telescopio, montatura, camere, filtri e tutta la tecnologia del mio osservatorio.</p>
-        <a href="/strumentazione/">Scopri gli strumenti →</a>
-      </article>
+      {site.schede.map((scheda) => (
+        <article class="section-card">
+          <span class="card-icon">{scheda.icona}</span>
+          <span class="eyebrow">{scheda.etichetta}</span>
+          <h2>{scheda.titolo}</h2>
+          <p>{scheda.testo}</p>
+          <a href={scheda.url}>{scheda.testoLink} →</a>
+        </article>
+      ))}
     </section>
-  </main>
 
-
-<footer>
-  <div>✦ {title}</div>
-  <p>{tagline}</p>
-  <p>© {new Date().getFullYear()} {author}</p>
-  <p><a href="/admin/">Area riservata</a></p>
-</footer>
-
-</body>
+    {site.chisono?.testo && (
+      <section class="bio box">
+        {site.chisono.foto && <img src={site.chisono.foto} alt={author} loading="lazy" />}
+        <div>
+          <h2>{site.chisono.titolo || "Chi sono"}</h2>
+          <p>{site.chisono.testo}</p>
+        </div>
+      </section>
+    )}
+</Base>
 
 <style>
-  :global(*) {
-    box-sizing: border-box;
-  }
-
-  :global(html) {
-    scroll-behavior: smooth;
-  }
-
-  :global(body) {
-    margin: 0;
-    background: #080d18;
-    color: #eaf0fa;
-    font-family: 'Inter', sans-serif;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .header {
-    height: 76px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #ffffff12;
-    background: #080d18;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
-  }
-
-  .brand-icon {
-    color: #79baff;
-    font-size: 25px;
-  }
-
-  nav {
-    display: flex;
-    gap: 30px;
-    font-size: 13px;
-    color: #aab8ca;
-  }
-
-  nav a:hover, .section-card a:hover {
-    color: #79baff;
-  }
-
-  .language {
-    background: transparent;
-    border: 1px solid #33445b;
-    color: #dce8f8;
-    border-radius: 20px;
-    padding: 9px 15px;
-    cursor: pointer;
-  }
-
+  .button:hover { text-decoration: none; filter: brightness(1.15); }
   .hero {
     min-height: 610px;
     display: flex;
@@ -260,6 +132,7 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
   }
 
   .secondary {
+    color: #eaf0fa;
     border: 1px solid #65758b;
   }
 
@@ -340,65 +213,25 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
     font-weight: 700;
   }
 
-  footer {
-    text-align: center;
-    padding: 45px 20px;
-    border-top: 1px solid #253349;
-    color: #8d9cb0;
-    font-size: 12px;
-    line-height: 1.8;
-  }
-
-  footer div {
-    color: #dce8f8;
-    font-weight: 800;
-    letter-spacing: 2px;
-  }
-
-  footer a {
-  color: #79baff;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-footer a:hover {
-  color: #ffffff;
-  text-decoration: underline;
-}
-
-  @media (max-width: 850px) {
-    nav {
-      display: none;
-    }
-
-    .sections {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    h1 {
-      letter-spacing: -3px;
-    }
-  }
-
+  @media (max-width: 850px) { .sections { grid-template-columns: repeat(2, 1fr); } h1 { letter-spacing: -3px; } }
   @media (max-width: 550px) {
-    .header {
-      padding: 0 5%;
-    }
-
-    .hero {
-      min-height: 560px;
-      padding: 65px 7%;
-    }
-
-    .sections {
-      grid-template-columns: 1fr;
-      padding: 15px 5% 65px;
-    }
-
-    .intro {
-      padding-top: 65px;
-    }
+    .hero { min-height: 560px; padding: 65px 7%; }
+    .sections { grid-template-columns: 1fr; padding: 15px 5% 65px; }
   }
+  h1 { white-space: pre-line; }
+  .bio { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 36px; padding: 0 7% 60px; }
+  .bio img { width: 220px; height: 220px; object-fit: cover; border-radius: 50%; border: 1px solid #253349; }
+  .bio div { flex: 1 1 280px; max-width: 620px; }
+  .bio p { color: #9eacbf; line-height: 1.8; white-space: pre-line; }
+  .live-mini { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; width: fit-content; max-width: 90%; margin: 28px auto 0; padding: 14px 22px 14px 14px; background: #101a2a; border: 1px solid #253349; border-radius: 8px; color: #b4c0d0; line-height: 1.7; }
+  .live-mini:hover { border-color: #79baff; text-decoration: none; }
+  .live-mini img { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; }
+  .live-mini strong { color: #79baff; }
+  .ultime { max-width: 1100px; margin: 0 auto; padding: 0 24px 60px; }
+  .box { width: auto; max-width: none; margin: 22px 7% 0; padding: 30px; background: #101a2a; border: 1px solid #253349; border-radius: 8px; }
+  .sections { padding-top: 22px; }
+  .bio { margin-bottom: 60px; }
+  .live-mini.box:hover { border-color: #568fc7; }
+  .ultime h2 { margin-top: 0; }
+  @media (max-width: 550px) { .box { margin-left: 5%; margin-right: 5%; padding: 20px; } }
 </style>
-
-</html>

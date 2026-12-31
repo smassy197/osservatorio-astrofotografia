@@ -19,9 +19,103 @@ collections:
         label: Impostazioni generali
         file: src/data/site.json
         fields:
-          - { label: Nome del sito, name: siteName, widget: string }
-          - { label: Sottotitolo, name: tagline, widget: string }
-          - { label: Immagine di sfondo, name: backgroundImage, widget: image, required: false }
+          - { label: "Nome del sito", name: siteName, widget: string }
+          - { label: "Sottotitolo (sopra il titolo della home e nel piè di pagina)", name: tagline, widget: string }
+          - { label: "Immagine di sfondo", name: backgroundImage, widget: image, required: false }
+          - { label: "Autore", name: author, widget: string }
+          - { label: "Indirizzo del sito (https://...)", name: indirizzo, widget: string, required: false }
+          - label: "Home: testo principale"
+            name: hero
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Testo primo pulsante", name: primo, widget: string, required: false }
+              - { label: "Testo secondo pulsante", name: secondo, widget: string, required: false }
+              - { label: "Titolo grande", name: title, widget: text }
+              - { label: "Testo", name: text, widget: text }
+          - label: "Home: presentazione"
+            name: intro
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Occhiello", name: eyebrow, widget: string }
+              - { label: "Titolo", name: title, widget: string }
+              - { label: "Testo", name: text, widget: text }
+          - label: "Home: chi sono"
+            name: chisono
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: "Titolo", name: titolo, widget: string, required: false }
+              - { label: "La mia foto", name: foto, widget: image, required: false }
+              - { label: "Breve biografia", name: testo, widget: text, required: false }
+          - label: "Home: schede"
+            name: schede
+            widget: list
+            collapsed: true
+            fields:
+              - { label: "Icona", name: icona, widget: string }
+              - { label: "Etichetta", name: etichetta, widget: string }
+              - { label: "Titolo", name: titolo, widget: string }
+              - { label: "Testo", name: testo, widget: text }
+              - { label: "Testo del collegamento", name: testoLink, widget: string }
+              - { label: "Indirizzo", name: url, widget: string }
+          - label: "Titoli delle pagine"
+            name: pagine
+            widget: object
+            collapsed: true
+            fields:
+              - label: "Astrofotografia"
+                name: fotografie
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: "Titolo", name: titolo, widget: string }
+                  - { label: "Testo introduttivo", name: testo, widget: text }
+              - label: "Diario di astrofotografia"
+                name: diario
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: "Titolo", name: titolo, widget: string }
+                  - { label: "Testo introduttivo", name: testo, widget: text }
+              - label: "Laboratorio"
+                name: laboratorio
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: "Titolo", name: titolo, widget: string }
+                  - { label: "Testo introduttivo", name: testo, widget: text }
+              - label: "Codici e software"
+                name: codici
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: "Titolo", name: titolo, widget: string }
+                  - { label: "Testo introduttivo", name: testo, widget: text }
+              - label: "Strumentazione"
+                name: strumentazione
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: "Titolo", name: titolo, widget: string }
+                  - { label: "Testo introduttivo", name: testo, widget: text }
+              - label: "Osservatorio Live"
+                name: live
+                widget: object
+                collapsed: true
+                fields:
+                  - { label: "Titolo", name: titolo, widget: string }
+                  - { label: "Testo introduttivo", name: testo, widget: text }
+          - label: "Osservatorio Live"
+            name: live
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Indirizzo dati meteo", name: api, widget: string }
+              - { label: "Indirizzo immagine All Sky", name: allsky, widget: string }
+              - { label: "Indirizzo timelapse", name: timelapse, widget: string }
 
   - name: fotografie
     label: Fotografie astronomiche
@@ -36,6 +130,7 @@ collections:
       - { label: Luogo di ripresa, name: luogo, widget: string, required: false }
       - { label: Descrizione, name: body, widget: markdown }
       - { label: Codice HTML Telescopius, name: telescopius, widget: text, required: false }
+      - { label: "Carica la fotografia (leggera, max 2000 px)", name: immagine, widget: image, required: false }
       - { label: Link fotografia, name: image_url, widget: string, required: false }
       - { label: Telescopio e camera, name: strumentazione, widget: string, required: false }
       - label: Dati di acquisizione
@@ -58,12 +153,12 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: Titolo, name: title, widget: string }
-      - { label: Fotografia collegata, name: fotografia, widget: string }
+      - { label: Fotografia collegata, name: fotografia, widget: relation, collection: fotografie, search_fields: [title, oggetto], value_field: title, display_fields: [title] }
       - { label: Data della sessione, name: date, widget: datetime }
-      - { label: Preparazione e pianificazione, name: preparazione, widget: markdown, required: false }
-      - { label: Acquisizione, name: acquisizione, widget: markdown, required: false }
-      - { label: Problemi e soluzioni, name: problemi, widget: markdown, required: false }
-      - { label: Elaborazione con PixInsight, name: elaborazione, widget: markdown, required: false }
+      - { label: Preparazione e pianificazione, name: preparazione, widget: text, required: false }
+      - { label: Acquisizione, name: acquisizione, widget: text, required: false }
+      - { label: Problemi e soluzioni, name: problemi, widget: text, required: false }
+      - { label: Elaborazione con PixInsight, name: elaborazione, widget: text, required: false }
       - { label: Racconto della sessione, name: body, widget: markdown }
 
   - name: laboratorio
@@ -85,7 +180,7 @@ collections:
           label: Fotografia
           name: immagine
           widget: image
-      - { label: Materiali e componenti, name: materiali, widget: markdown, required: false }
+      - { label: Materiali e componenti, name: materiali, widget: text, required: false }
       - { label: Sviluppo e funzionamento, name: body, widget: markdown }
       - { label: Codice o documentazione, name: codice, widget: text, required: false }
 
@@ -130,6 +225,6 @@ collections:
           label: Fotografia
           name: immagine
           widget: image
-      - { label: Specifiche tecniche, name: specifiche, widget: markdown, required: false }
+      - { label: Specifiche tecniche, name: specifiche, widget: text, required: false }
       - { label: Link del produttore, name: link, widget: string, required: false }
       - { label: Note, name: body, widget: markdown, required: false }

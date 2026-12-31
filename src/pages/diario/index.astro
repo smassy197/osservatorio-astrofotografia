@@ -1,8 +1,9 @@
-
 ---
+import site from "../../data/site.json";
+import Base from "../../layouts/Base.astro";
 import { getCollection, render } from 'astro:content';
 
-const sessioni = await getCollection('sessioni');
+const sessioni = (await getCollection('sessioni')).sort((a, b) => b.data.date - a.data.date);
 const fotografie = await getCollection('fotografie');
 
 const schede = await Promise.all(
@@ -24,37 +25,18 @@ const schede = await Promise.all(
 );
 ---
 
-<html lang="it">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
-  <meta name="description" content="Il diario delle mie sessioni di astrofotografia." />
-  <title>Diario di astrofotografia | Il mio Osservatorio</title>
-</head>
-
-<body>
-  <header class="hero">
-    <nav><a href="/">← Home</a></nav>
-    <p class="eyebrow">IL MIO OSSERVATORIO</p>
-    <h1>Diario di astrofotografia</h1>
-    <p class="intro">
-      Il racconto delle mie sessioni di ripresa: preparazione,
-      acquisizione, imprevisti e lavorazione delle immagini.
-    </p>
-  </header>
-
-  <main>
+<Base title={site.pagine.diario.titolo} heading={site.pagine.diario.titolo} intro={site.pagine.diario.testo} width="1000px">
     {schede.length > 0 ? (
-      <section class="diary">
+      <section class="grid diary">
         {schede.map(({ sessione, Content, collegata }) => (
-          <article class="diary-card">
-            <p class="date">
+          <article class="card" id={sessione.id}>
+            <p class="meta">
               {sessione.data.date.toLocaleDateString('it-IT')}
             </p>
 
             <h2>{sessione.data.title}</h2>
 
-            <p class="subject">
+            <p class="label">
               Fotografia: {sessione.data.fotografia}
             </p>
 
@@ -91,7 +73,7 @@ const schede = await Promise.all(
             </div>
 
             {collegata && (
-              <a class="photo-link" href={`/fotografie/#${collegata.id}`}>
+              <a class="more" href={`/fotografie/${collegata.id}/`}>
                 Scopri la fotografia →
               </a>
             )}
@@ -103,135 +85,10 @@ const schede = await Promise.all(
         Il diario di astrofotografia sarà presto disponibile.
       </p>
     )}
-  </main>
-
-  <footer>
-    <p>© 2026 – Il mio Osservatorio</p>
-  </footer>
-</body>
+</Base>
 
 <style>
-  * {
-    box-sizing: border-box;
-  }
+  .diary { grid-template-columns: 1fr; }
 
-  body {
-    margin: 0;
-    background: #080d18;
-    color: #e8edf7;
-    font-family: Arial, sans-serif;
-  }
-
-  .hero {
-    padding: 55px 8% 65px;
-    background: linear-gradient(90deg, #080d18, #17243b);
-    border-bottom: 1px solid #26334b;
-  }
-
-  nav a {
-    color: #a9c7ff;
-    text-decoration: none;
-  }
-
-  .eyebrow {
-    margin-top: 55px;
-    color: #83aefc;
-    letter-spacing: 3px;
-    font-size: 12px;
-  }
-
-  h1 {
-    font-size: clamp(36px, 6vw, 58px);
-    margin: 12px 0;
-  }
-
-  .intro {
-    color: #b6c1d5;
-    font-size: 18px;
-    max-width: 700px;
-    line-height: 1.6;
-  }
-
-  main {
-    max-width: 1000px;
-    margin: 55px auto;
-    padding: 0 24px;
-  }
-
-  .diary {
-    display: grid;
-    gap: 28px;
-  }
-
-  .diary-card {
-    background: #111b2d;
-    border: 1px solid #273650;
-    border-radius: 14px;
-    padding: 30px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
-  }
-
-  .date {
-    color: #91a0b8;
-    font-size: 14px;
-  }
-
-  h2 {
-    font-size: 27px;
-    margin: 10px 0;
-  }
-
-  .subject {
-    color: #83aefc;
-    font-size: 14px;
-  }
-
-  h3 {
-    color: #83aefc;
-    font-size: 17px;
-    margin: 25px 0 8px;
-  }
-
-  .diary-card section p,
-  .description {
-    color: #c4cede;
-    line-height: 1.7;
-  }
-
-  .photo-link {
-    display: inline-block;
-    margin-top: 25px;
-    color: #a9c7ff;
-    text-decoration: none;
-    font-weight: bold;
-  }
-
-  .empty {
-    text-align: center;
-    color: #aab6ca;
-  }
-
-  footer {
-    text-align: center;
-    padding: 30px;
-    border-top: 1px solid #26334b;
-    color: #8492a8;
-    font-size: 13px;
-  }
-
-  @media (max-width: 600px) {
-    .hero {
-      padding: 35px 22px 45px;
-    }
-
-    .diary-card {
-      padding: 20px;
-    }
-
-    main {
-      margin: 30px auto;
-      padding: 0 15px;
-    }
-  }
+  section p { white-space: pre-line; }
 </style>
-</html>

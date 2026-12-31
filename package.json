@@ -21,6 +21,7 @@
   "homepage": "https://github.com/smassy197/osservatorio-astrofotografia#readme",
   "description": "",
   "dependencies": {
-    "astro": "^7.3.8"
+    "astro": "^7.3.8",
+    "sharp": "^0.35.6"
   }
 }

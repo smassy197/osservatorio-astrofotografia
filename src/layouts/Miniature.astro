@@ -5,7 +5,7 @@ const { foto } = Astro.props;
 <div class="thumbs">
   {foto.map((f) => (
     <a class="thumb" href={`/fotografie/${f.id}/`}>
-      {miniatura(f) ? <img src={miniatura(f)} alt={f.data.title} loading="lazy" /> : <span>✦</span>}
+      {miniatura(f) ? <img src={`/mini/${f.id}.webp`} data-originale={miniatura(f)} onerror="this.onerror=null;this.src=this.dataset.originale" alt={f.data.title} loading="lazy" decoding="async" /> : <span>✦</span>}
       <strong>{f.data.title}</strong>
       <small>{f.data.oggetto}</small>
     </a>

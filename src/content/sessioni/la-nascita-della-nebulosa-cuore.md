@@ -4,28 +4,23 @@ fotografia: IC 1805 - Nebulosa Cuore
 date: 2026-09-19T23:00:00.000+02:00
 preparazione: >-
   La Nebulosa Cuore (IC 1805) era un soggetto che desideravo fotografare da
-  tempo. Mi ha sempre affascinato per la sua estensione e per la sua struttura,
-  e ho deciso di affrontarla realizzando il mio primo mosaico astronomico
-  composto da sei pannelli.
+  tempo. 
 
+  Mi ha sempre affascinato per la sua estensione e per la sua struttura, e ho deciso di affrontarla realizzando il mio primo mosaico astronomico composto da sei pannelli. 
 
-  La scelta è stata favorita anche dalle condizioni del mio osservatorio, situato in una zona Bortle 4, con una qualità del cielo di circa 20,61 SQM. Inoltre, il periodo era particolarmente adatto: IC 1805 rimaneva visibile per buona parte della notte astronomica.
-
+  La scelta è stata favorita anche dalle condizioni del mio osservatorio, situato in una zona Bortle 4, con una qualità del cielo di circa 20,61 SQM. Inoltre, il periodo era particolarmente adatto: IC 1805 rimaneva visibile per buona parte della notte astronomica. 
 
   Per questo progetto ho scelto una composizione bicolore HOO, utilizzando esclusivamente i filtri H-alpha e OIII. Volevo concentrarmi sui due canali che ritenevo più interessanti per rappresentare questa nebulosa, anche prendendo spunto da immagini e lavori di altri astrofotografi.
 acquisizione: >-
   Le acquisizioni sono state effettuate in due notti differenti: il 19 settembre
-  2026 per il canale H-alpha e il 3 ottobre 2026 per il canale OIII.
+  2026 per il canale H-alpha e il 3 ottobre 2026 per il canale OIII. 
 
+  Ho utilizzato N.I.N.A. e la funzione Advanced Sequencer per organizzare le riprese dei sei pannelli. La sequenza prevedeva due passaggi, con cinque esposizioni per ciascun pannello a ogni giro. Ogni singola posa aveva una durata di 300 secondi. 
 
-  Ho utilizzato N.I.N.A. e la funzione Advanced Sequencer per organizzare le riprese dei sei pannelli. La sequenza prevedeva due passaggi, con cinque esposizioni per ciascun pannello a ogni giro.
-
-
-  Ogni singola posa aveva una durata di 300 secondi. Per mantenere un'integrazione equilibrata tra i sei pannelli, ho selezionato successivamente:
+  Per mantenere un'integrazione equilibrata tra i sei pannelli, ho selezionato successivamente:
 
 
   H-alpha: 36 pose da 300 secondi, 6 per pannello, per un totale di 3 ore.
-
 
   OIII: 42 pose da 300 secondi, 7 per pannello, per un totale di 3 ore e 30 minuti.
 
@@ -35,15 +30,11 @@ problemi: >-
   Questa esperienza mi ha messo davanti a diverse difficoltà, soprattutto nella
   gestione del mosaico.
 
-
   Non possedendo ancora un rotatore di camera, trovare e mantenere la corretta inquadratura dei sei pannelli non è stato semplice. Durante le sessioni, soprattutto arrivando al quarto o quinto pannello, potevano capitare immagini mosse oppure il sopraggiungere del passaggio al meridiano, che interrompeva la continuità delle acquisizioni.
 
-
-  Mi sono quindi ritrovato con alcuni pannelli completi e altri con un numero inferiore di immagini utilizzabili. Per mantenere un'integrazione il più possibile uniforme, ho deciso di utilizzare lo stesso numero di pose per tutti i pannelli, prendendo come riferimento quello che aveva meno immagini buone.
-
+  Mi sono quindi ritrovato con alcuni pannelli completi e altri con un numero inferiore di immagini utilizzabili. Per mantenere un'integrazione il più possibile uniforme, ho deciso di utilizzare lo stesso numero di pose per tutti i pannelli, prendendo come riferimento quello che aveva più immagini buone.
 
   Un rotatore elettronico avrebbe sicuramente semplificato il lavoro, permettendomi di riprendere nelle notti successive mantenendo esattamente la stessa orientazione della camera.
-
 
   C'è anche un'altra difficoltà legata alla mia configurazione: per effettuare la collimazione del telescopio devo rimuovere la camera. Quando la rimonto, non posso garantire che ritorni esattamente nella stessa posizione angolare.
 elaborazione: >-
@@ -51,15 +42,11 @@ elaborazione: >-
   perché per la prima volta mi sono cimentato nell'assemblaggio di un mosaico di
   queste dimensioni.
 
-
   Ho elaborato separatamente i sei pannelli e successivamente li ho uniti utilizzando gli strumenti MosaicByCoordinates e GradientMergeMosaic di PixInsight.
-
 
   La sovrapposizione tra i pannelli era corretta, ma durante l'unione sono comparsi tre piccoli punti vuoti nel cielo, di appena 3-4 pixel. Ho dovuto intervenire manualmente per correggerli e rendere uniforme il risultato finale.
 
-
   Un'altra difficoltà è stata la gestione del rumore nel canale OIII. È un segnale che richiede particolare attenzione, ma non impossibile da trattare. Ho scelto di applicare il binning 2×2 in elaborazione, nel tentativo di contenere il rumore, mantenendo invece nel canale H-alpha il dettaglio più fine della nebulosa.
-
 
   Per la composizione finale ho utilizzato la tecnica HOO, assegnando H-alpha al rosso e OIII al verde e al blu.
 ---

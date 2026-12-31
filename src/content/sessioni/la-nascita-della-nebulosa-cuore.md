@@ -3,11 +3,10 @@ title: IC 1805 – Il mio primo mosaico della Nebulosa Cuore
 fotografia: IC 1805 - Nebulosa Cuore
 date: 2026-09-19T23:00:00.000+02:00
 preparazione: >-
-  Data della sessione: 19 settembre 2026 (Hα) e 3 ottobre 2026 (OIII). La
-  Nebulosa Cuore (IC 1805) era un soggetto che desideravo fotografare da tempo.
-  Mi ha sempre affascinato per la sua estensione e per la sua struttura, e ho
-  deciso di affrontarla realizzando il mio primo mosaico astronomico composto da
-  sei pannelli.
+  La Nebulosa Cuore (IC 1805) era un soggetto che desideravo fotografare da
+  tempo. Mi ha sempre affascinato per la sua estensione e per la sua struttura,
+  e ho deciso di affrontarla realizzando il mio primo mosaico astronomico
+  composto da sei pannelli.
 
 
   La scelta è stata favorita anche dalle condizioni del mio osservatorio, situato in una zona Bortle 4, con una qualità del cielo di circa 20,61 SQM. Inoltre, il periodo era particolarmente adatto: IC 1805 rimaneva visibile per buona parte della notte astronomica.

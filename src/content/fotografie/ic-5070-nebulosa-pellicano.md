@@ -1,7 +1,7 @@
 ---
 title: IC 5070 - Nebulosa Pellicano
 oggetto: Nebulosa Pellicano
-catalogo: IC5070
+catalogo: IC 5070
 date: 2026-08-31T23:00:00.000+02:00
 luogo: Sorso, Sassari
 immagine: /images/uploads/ic5070.jpg

@@ -58,13 +58,15 @@ const schede = await Promise.all(
             </div>
 
             {progetto.data.codice && (
-              <p class="documentation">
-                <strong>Codice e documentazione:</strong>
-                <a href={progetto.data.codice} target="_blank" rel="noopener noreferrer">
-                  Consulta il progetto →
-                </a>
-              </p>
+            <p class="documentation" style="white-space: pre-line">
+            <strong>Codice e documentazione:</strong>{" "}
+            {progetto.data.codice.split(/(https?:\/\/\S+)/).map((pezzo, i) =>
+            i % 2
+            ? <a href={pezzo} target="_blank" rel="noopener noreferrer">{pezzo}</a>
+            : pezzo
             )}
+  </p>
+)}
           </article>
         ))}
       </section>

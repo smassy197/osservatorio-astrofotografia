@@ -2,6 +2,7 @@
 import site from "../../data/site.json";
 import Base from "../../layouts/Base.astro";
 import { getCollection, render } from 'astro:content';
+import { marked } from 'marked';
 
 const progetti = (await getCollection('laboratorio')).sort((a, b) => b.data.date - a.data.date);
 
@@ -58,13 +59,11 @@ const schede = await Promise.all(
             </div>
 
             {progetto.data.codice && (
-            <p class="documentation" style="white-space: pre-line">
-            <strong>Codice e documentazione:</strong>{" "}
-            {progetto.data.codice.split(/(https?:\/\/\S+)/).map((pezzo, i) =>
-            i % 2
-            ? <a href={pezzo} target="_blank" rel="noopener noreferrer">{pezzo}</a>
-            : pezzo
-            )}
+            <div class="documentation">
+            <strong>Codice e documentazione:</strong>
+            <div set:html={marked.parse(progetto.data.codice, { breaks: true })} />
+            </div>
+)}
   </p>
 )}
           </article>

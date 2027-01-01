@@ -1,79 +1,29 @@
 ---
 import site from "../../data/site.json";
 import Base from "../../layouts/Base.astro";
-import { getCollection, render } from 'astro:content';
-import { marked } from 'marked';
+import { getCollection } from "astro:content";
 
-const progetti = (await getCollection('laboratorio')).sort((a, b) => b.data.date - a.data.date);
-
-const schede = await Promise.all(
-  progetti.map(async (progetto) => {
-    const risultato = await render(progetto);
-    return {
-      progetto,
-      Content: risultato.Content
-    };
-  })
-);
+const progetti = (await getCollection("laboratorio")).sort((a, b) => b.data.date - a.data.date);
 ---
 
-<Base title={site.pagine.laboratorio.titolo} heading={site.pagine.laboratorio.titolo} intro={site.pagine.laboratorio.testo}>
-    {schede.length > 0 ? (
-      <section class="grid">
-        {schede.map(({ progetto, Content }) => (
-          <article class="card">
-            <p class="label">{progetto.data.categoria}</p>
-            <h2>{progetto.data.title}</h2>
-            <p class="meta">
-              {progetto.data.date.toLocaleDateString('it-IT')}
-            </p>
-
-            {progetto.data.stato && (
-              <p class="status">
-                <strong>Stato:</strong> {progetto.data.stato}
-              </p>
-            )}
-
-            {progetto.data.descrizione && (
-              <p class="description">{progetto.data.descrizione}</p>
-            )}
-            {progetto.data.immagini && progetto.data.immagini.length > 0 && (
-            <div class="images">
-            {progetto.data.immagini.map((immagine) => (
-            <img src={immagine} alt={progetto.data.title} loading="lazy" />
-            ))}
-  </div>
-)}
-
-            {progetto.data.materiali && (
-              <section>
-                <h3>Materiali e componenti</h3>
-                <div class="project-content">
-                  <p>{progetto.data.materiali}</p>
-                </div>
-              </section>
-            )}
-
-            <div class="project-content">
-              <Content />
-            </div>
-
-            {progetto.data.codice && (
-            <div class="documentation">
-            <strong>Codice e documentazione:</strong>
-            <div set:html={marked.parse(progetto.data.codice, { breaks: true })} />
-            </div>
-)}
-          </article>
-        ))}
-      </section>
-    ) : (
-      <p class="empty">
-        I progetti del laboratorio saranno presto disponibili.
-      </p>
-    )}
+<Base title={site.pagine.laboratorio.titolo} heading={site.pagine.laboratorio.titolo} intro={site.pagine.laboratorio.testo} width="1100px">
+  {progetti.length > 0 ? (
+    <section class="grid">
+      {progetti.map((p) => (
+        <article class="card">
+          {p.data.immagini?.[0] && <img src={p.data.immagini[0]} alt={p.data.title} loading="lazy" />}
+          <p class="meta">{p.data.categoria} · {p.data.date.toLocaleDateString("it-IT")}</p>
+          <h2>{p.data.title}</h2>
+          <p>{p.data.descrizione}</p>
+          <a class="more" href={`/laboratorio/${p.id}/`}>Leggi il progetto →</a>
+        </article>
+      ))}
+    </section>
+  ) : (
+    <p class="empty">I progetti del laboratorio saranno presto disponibili.</p>
+  )}
 </Base>
 
 <style>
-  .project-content p { white-space: pre-line; }
+  .card > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 14px; }
 </style>

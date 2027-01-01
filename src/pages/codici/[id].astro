@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const progetti = await getCollection("codici");
+  return progetti.map((progetto) => ({ params: { id: progetto.id }, props: { progetto } }));
+}
+const { progetto } = Astro.props;
+const { Content } = await render(progetto);
+---
+
+<Base title={progetto.data.title} heading={progetto.data.title} intro={`${progetto.data.categoria} · ${progetto.data.date.toLocaleDateString("it-IT")}`} width="1000px">
+  <a class="more" href="/codici/">← Tutti i progetti</a>
+  <article class="card">
+
+            {progetto.data.descrizione && (
+              <p class="description">{progetto.data.descrizione}</p>
+            )}
+
+            {progetto.data.immagini && progetto.data.immagini.length > 0 && (
+            <div class="images">
+            {progetto.data.immagini.map((immagine) => (
+            <img src={immagine} alt={progetto.data.title} loading="lazy" />
+            ))}
+  </div>
+)}
+
+            {progetto.data.tecnologia && (
+              <p><strong>Tecnologia:</strong> {progetto.data.tecnologia}</p>
+            )}
+
+            <div class="links">
+              {progetto.data.github && (
+                <a href={progetto.data.github} target="_blank" rel="noopener noreferrer">
+                  Repository GitHub →
+                </a>
+              )}
+
+              {progetto.data.download && (
+                <a href={progetto.data.download} target="_blank" rel="noopener noreferrer">
+                  Scarica →
+                </a>
+              )}
+            </div>
+
+            {progetto.body && (
+              <div class="documentation">
+                <Content />
+              </div>
+            )}
+          </article>
+</Base>
+
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+</style>

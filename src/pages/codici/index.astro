@@ -1,75 +1,29 @@
 ---
 import site from "../../data/site.json";
 import Base from "../../layouts/Base.astro";
-import { getCollection, render } from 'astro:content';
+import { getCollection } from "astro:content";
 
-const codici = await getCollection('codici');
-
-const progetti = await Promise.all(
-  codici
-    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-    .map(async (progetto) => {
-      const { Content } = await render(progetto);
-      return { ...progetto, Content };
-    })
-);
+const progetti = (await getCollection("codici")).sort((a, b) => b.data.date - a.data.date);
 ---
 
-<Base title={site.pagine.codici.titolo} heading={site.pagine.codici.titolo} intro={site.pagine.codici.testo}>
-    {progetti.length === 0 ? (
-      <p class="empty">Non ci sono ancora progetti pubblicati.</p>
-    ) : (
-      <div class="grid">
-        {progetti.map((progetto) => (
-          <article class="card">
-            <span class="label">{progetto.data.categoria}</span>
-            <h2>{progetto.data.title}</h2>
-
-            <time class="meta" datetime={progetto.data.date.toISOString()}>
-              {progetto.data.date.toLocaleDateString('it-IT')}
-            </time>
-
-            {progetto.data.descrizione && (
-              <p class="description">{progetto.data.descrizione}</p>
-            )}
-
-            {progetto.data.immagini && progetto.data.immagini.length > 0 && (
-            <div class="images">
-            {progetto.data.immagini.map((immagine) => (
-            <img src={immagine} alt={progetto.data.title} loading="lazy" />
-            ))}
-  </div>
-)}
-
-            {progetto.data.tecnologia && (
-              <p><strong>Tecnologia:</strong> {progetto.data.tecnologia}</p>
-            )}
-
-            <div class="links">
-              {progetto.data.github && (
-                <a href={progetto.data.github} target="_blank" rel="noopener noreferrer">
-                  Repository GitHub →
-                </a>
-              )}
-
-              {progetto.data.download && (
-                <a href={progetto.data.download} target="_blank" rel="noopener noreferrer">
-                  Scarica →
-                </a>
-              )}
-            </div>
-
-            {progetto.body && (
-              <div class="documentation">
-                <progetto.Content />
-              </div>
-            )}
-          </article>
-        ))}
-      </div>
-    )}
+<Base title={site.pagine.codici.titolo} heading={site.pagine.codici.titolo} intro={site.pagine.codici.testo} width="1100px">
+  {progetti.length > 0 ? (
+    <section class="grid">
+      {progetti.map((p) => (
+        <article class="card">
+          {p.data.immagini?.[0] && <img src={p.data.immagini[0]} alt={p.data.title} loading="lazy" />}
+          <p class="meta">{p.data.categoria} · {p.data.date.toLocaleDateString("it-IT")}</p>
+          <h2>{p.data.title}</h2>
+          <p>{p.data.descrizione}</p>
+          <a class="more" href={`/codici/${p.id}/`}>Leggi il progetto →</a>
+        </article>
+      ))}
+    </section>
+  ) : (
+    <p class="empty">Non ci sono ancora progetti pubblicati.</p>
+  )}
 </Base>
 
 <style>
-  .links { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+  .card > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 14px; }
 </style>

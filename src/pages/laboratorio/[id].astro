@@ -1,0 +1,59 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import { marked } from "marked";
+
+export async function getStaticPaths() {
+  const progetti = await getCollection("laboratorio");
+  return progetti.map((progetto) => ({ params: { id: progetto.id }, props: { progetto } }));
+}
+const { progetto } = Astro.props;
+const { Content } = await render(progetto);
+---
+
+<Base title={progetto.data.title} heading={progetto.data.title} intro={`${progetto.data.categoria} · ${progetto.data.date.toLocaleDateString("it-IT")}`} width="1000px">
+  <a class="more" href="/laboratorio/">← Tutto il laboratorio</a>
+  <article class="card">
+
+            {progetto.data.stato && (
+              <p class="status">
+                <strong>Stato:</strong> {progetto.data.stato}
+              </p>
+            )}
+
+            {progetto.data.descrizione && (
+              <p class="description">{progetto.data.descrizione}</p>
+            )}
+            {progetto.data.immagini && progetto.data.immagini.length > 0 && (
+            <div class="images">
+            {progetto.data.immagini.map((immagine) => (
+            <img src={immagine} alt={progetto.data.title} loading="lazy" />
+            ))}
+  </div>
+)}
+
+            {progetto.data.materiali && (
+              <section>
+                <h3>Materiali e componenti</h3>
+                <div class="project-content">
+                  <p>{progetto.data.materiali}</p>
+                </div>
+              </section>
+            )}
+
+            <div class="project-content">
+              <Content />
+            </div>
+
+            {progetto.data.codice && (
+            <div class="documentation">
+            <strong>Codice e documentazione:</strong>
+            <div set:html={marked.parse(progetto.data.codice, { breaks: true })} />
+            </div>
+)}
+          </article>
+</Base>
+
+<style>
+  .project-content p { white-space: pre-line; }
+</style>

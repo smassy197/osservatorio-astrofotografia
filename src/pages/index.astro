@@ -36,7 +36,7 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
     <div class="live-row">
     <a class="live-mini box" href="/live/">
       <img data-allsky src={site.live.allsky} alt="Ultima immagine della camera All Sky" />
-      <span><strong>● Il cielo in diretta</strong><br />Guarda la All Sky e il meteo dell'osservatorio →</span>
+      <span><strong>Il cielo in diretta</strong> <b id="mini-allsky-live" hidden>● LIVE</b><br />Guarda la All Sky e il meteo dell'osservatorio →</span>
     </a>
     <a class="live-mini box" href="/live/#sessione" id="mini-sessione" data-api={site.live.api} hidden>
       <img alt="Schermata della sessione in corso" />
@@ -49,6 +49,7 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
       async function aggiornaSessione() {
         try {
           const json = await (await fetch(card.dataset.api, { cache: "no-store" })).json();
+          document.getElementById("mini-allsky-live").hidden = !(Date.now() - new Date(json.foto_aggiornata).getTime() < 15 * 60000);
           const data = new Date(json.sessione_aggiornata);
           const inCorso = Date.now() - data.getTime() < 5 * 60000;
           card.hidden = !inCorso;

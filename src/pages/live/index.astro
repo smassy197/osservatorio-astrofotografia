@@ -4,7 +4,33 @@ import Base from "../../layouts/Base.astro";
 ---
 
 <Base title={site.pagine.live.titolo} heading={site.pagine.live.titolo} intro={site.pagine.live.testo}>
-<section class="weather" data-api={site.live.api}>
+    <section class="allsky" id="sessione" hidden>
+      <span class="eyebrow">SESSIONE IN CORSO</span>
+      <span class="badge-live">● LIVE</span>
+      <h2>Cosa sto riprendendo</h2>
+      <div class="image-container"><img id="sessione-img" alt="Schermata della sessione" /></div>
+      <p class="media-caption" id="sessione-data"></p>
+    </section>
+
+    <section class="allsky">
+      <span class="eyebrow">TELECAMERA ALL SKY</span>
+      <h2>Il cielo sopra l'osservatorio <span class="badge-live" id="allsky-live" hidden>● LIVE</span></h2>
+
+      <div class="image-container">
+        <img
+          id="allsky-image"
+          data-allsky
+          src={site.live.allsky}
+          alt="Ultima immagine All Sky dell'osservatorio"
+          loading="eager"
+        />
+      </div>
+      <p id="foto-data" class="photo-date">
+  Ultima foto disponibile: caricamento...
+</p>
+    </section>
+
+    <section class="weather" data-api={site.live.api}>
       <div class="section-heading">
         <div>
           <span class="eyebrow">STAZIONE METEO BRESSER</span>
@@ -59,32 +85,6 @@ import Base from "../../layouts/Base.astro";
       <p class="updated" id="updated">In attesa dei dati meteorologici...</p>
     </section>
 
-    <section class="allsky" id="sessione" hidden>
-      <span class="eyebrow">SESSIONE IN CORSO</span>
-      <span class="badge-live">● LIVE</span>
-      <h2>Cosa sto riprendendo</h2>
-      <div class="image-container"><img id="sessione-img" alt="Schermata della sessione" /></div>
-      <p class="media-caption" id="sessione-data"></p>
-    </section>
-
-    <section class="allsky">
-      <span class="eyebrow">TELECAMERA ALL SKY</span>
-      <h2>Il cielo sopra l'osservatorio</h2>
-
-      <div class="image-container">
-        <img
-          id="allsky-image"
-          data-allsky
-          src={site.live.allsky}
-          alt="Ultima immagine All Sky dell'osservatorio"
-          loading="eager"
-        />
-      </div>
-      <p id="foto-data" class="photo-date">
-  Ultima foto disponibile: caricamento...
-</p>
-    </section>
-
     <section class="timelapse">
       <span class="eyebrow">OSSERVAZIONE DEL CIELO</span>
       <h2>Ultimo timelapse</h2>
@@ -135,6 +135,7 @@ import Base from "../../layouts/Base.astro";
             new Date(json.sessione_aggiornata).toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" });
         }
         const fotoData = document.getElementById("foto-data");
+        document.getElementById("allsky-live").hidden = !(Date.now() - new Date(json.foto_aggiornata).getTime() < 15 * 60000);
 
 if (json.foto_aggiornata) {
   const dataFoto = new Date(json.foto_aggiornata);
@@ -342,4 +343,16 @@ h2 {
     grid-column: span 2;
   }
 }
+
+/* Disposizione: prima il cielo, poi il meteo compatto */
+.weather { margin-top: 55px; }
+.allsky { margin-top: 40px; }
+.allsky h2 { margin-bottom: 16px; }
+.allsky .image-container, .allsky .media-caption, .allsky .photo-date { max-width: 900px; margin-left: auto; margin-right: auto; }
+.weather-grid { gap: 10px; }
+.weather-card { padding: 14px 16px; gap: 6px; }
+.weather-card strong, .main-card strong { font-size: 1.4rem; }
+.main-card { grid-column: span 1; }
+.weather-card small { display: none; }
+@media (max-width: 700px) { .main-card { grid-column: span 1; } }
 </style>

@@ -61,8 +61,10 @@ import Base from "../../layouts/Base.astro";
 
     <section class="allsky" id="sessione" hidden>
       <span class="eyebrow">SESSIONE IN CORSO</span>
+      <span class="badge-live">● LIVE</span>
       <h2>Cosa sto riprendendo</h2>
       <div class="image-container"><img id="sessione-img" alt="Schermata della sessione" /></div>
+      <p class="media-caption" id="sessione-data"></p>
     </section>
 
     <section class="allsky">
@@ -128,6 +130,10 @@ import Base from "../../layouts/Base.astro";
         const img = document.getElementById("sessione-img");
         const nuovo = `https://drive.google.com/thumbnail?id=${json.sessione_id}&sz=w1600&t=${encodeURIComponent(json.sessione_aggiornata)}`;
         if (inCorso && img.src !== nuovo) img.src = nuovo;
+        if (inCorso) {
+          document.getElementById("sessione-data").textContent = "Schermata del " +
+            new Date(json.sessione_aggiornata).toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" });
+        }
         const fotoData = document.getElementById("foto-data");
 
 if (json.foto_aggiornata) {
@@ -219,7 +225,8 @@ if (json.foto_aggiornata) {
     setInterval(aggiornaMeteo, 20000);
   </script>
 
-<style>h2 {
+<style>.badge-live { margin-left: 10px; color: #62c98b; font-size: 0.85rem; font-weight: 700; }
+h2 {
   font-size: 1.8rem;
   margin: 10px 0 25px;
 }

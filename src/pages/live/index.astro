@@ -59,6 +59,12 @@ import Base from "../../layouts/Base.astro";
       <p class="updated" id="updated">In attesa dei dati meteorologici...</p>
     </section>
 
+    <section class="allsky" id="sessione" hidden>
+      <span class="eyebrow">SESSIONE IN CORSO</span>
+      <h2>Cosa sto riprendendo</h2>
+      <div class="image-container"><img id="sessione-img" alt="Schermata della sessione" /></div>
+    </section>
+
     <section class="allsky">
       <span class="eyebrow">TELECAMERA ALL SKY</span>
       <h2>Il cielo sopra l'osservatorio</h2>
@@ -115,6 +121,13 @@ import Base from "../../layouts/Base.astro";
 
         const json = await risposta.json();
         const dati = json.data || json;
+
+        const eta = Date.now() - new Date(json.sessione_aggiornata).getTime();
+        const inCorso = eta < 5 * 60000;
+        document.getElementById("sessione").hidden = !inCorso;
+        const img = document.getElementById("sessione-img");
+        const nuovo = `https://drive.google.com/thumbnail?id=${json.sessione_id}&sz=w1600&t=${encodeURIComponent(json.sessione_aggiornata)}`;
+        if (inCorso && img.src !== nuovo) img.src = nuovo;
         const fotoData = document.getElementById("foto-data");
 
 if (json.foto_aggiornata) {

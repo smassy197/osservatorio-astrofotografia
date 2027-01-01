@@ -184,7 +184,7 @@ collections:
           widget: image
       - { label: Materiali e componenti, name: materiali, widget: text, required: false }
       - { label: Sviluppo e funzionamento, name: body, widget: markdown }
-      - { label: Codice o documentazione, name: codice, widget: text, required: false }
+      - { label: Codice o documentazione, name: codice, widget: markdown, required: false }
 
   - name: codici
     label: Codici e software

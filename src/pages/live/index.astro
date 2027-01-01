@@ -10,6 +10,17 @@ import Base from "../../layouts/Base.astro";
       <h2>Cosa sto riprendendo</h2>
       <div class="image-container"><img data-drive="sessione" alt="Schermata della sessione" /></div>
       <p class="media-caption" id="sessione-data"></p>
+      <div class="dati-nina">
+        <div><span>Oggetto</span><strong id="nina-oggetto">--</strong></div>
+        <div><span>Filtro</span><strong id="nina-filtro">--</strong></div>
+        <div><span>Esposizione</span><strong id="nina-posa">--</strong></div>
+        <div><span>Scatti</span><strong id="nina-scatti">--</strong></div>
+        <div><span>Integrazione</span><strong id="nina-totale">--</strong></div>
+        <div><span>HFR</span><strong id="nina-hfr">--</strong></div>
+        <div><span>Stelle</span><strong id="nina-stelle">--</strong></div>
+        <div><span>Guida</span><strong id="nina-guida">--</strong></div>
+        <div><span>Camera</span><strong id="nina-camera">--</strong></div>
+      </div>
     </section>
 
     <section class="allsky">
@@ -132,6 +143,19 @@ import Base from "../../layouts/Base.astro";
             new Date(json.sessione_aggiornata).toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" });
         }
         const fotoData = document.getElementById("foto-data");
+        const n = json.nina || {};
+        const scrivi = (campo, testo) => (document.getElementById("nina-" + campo).textContent = testo);
+        const numero = (v, dec, unita = "") => (v !== null && v !== undefined && Number.isFinite(Number(v)) ? Number(v).toFixed(dec) + unita : "--");
+        scrivi("oggetto", n.oggetto || "--");
+        scrivi("filtro", n.filtro || "--");
+        scrivi("posa", numero(n.posa, 0, " s"));
+        scrivi("scatti", numero(n.scatti, 0));
+        const minuti = Math.round(Number(n.totale) / 60);
+        scrivi("totale", Number.isFinite(minuti) ? Math.floor(minuti / 60) + " h " + (minuti % 60) + " min" : "--");
+        scrivi("hfr", numero(n.hfr, 2));
+        scrivi("stelle", numero(n.stelle, 0));
+        scrivi("guida", n.guida || "--");
+        scrivi("camera", numero(n.camera, 1, " °C"));
         document.getElementById("allsky-live").hidden = !(Date.now() - new Date(json.foto_aggiornata).getTime() < 15 * 60000);
 
 if (json.foto_aggiornata) {
@@ -352,4 +376,8 @@ h2 {
 .main-card { grid-column: span 1; }
 .weather-card small { display: none; }
 @media (max-width: 700px) { .main-card { grid-column: span 1; } }
+.dati-nina { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; max-width: 900px; margin: 14px auto 0; }
+.dati-nina div { padding: 12px 14px; background: #101a2a; border: 1px solid #253349; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; }
+.dati-nina span { font-size: 0.8rem; opacity: 0.7; }
+.dati-nina strong { font-size: 1.1rem; }
 </style>

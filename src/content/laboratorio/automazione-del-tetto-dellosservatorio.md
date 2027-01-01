@@ -39,7 +39,7 @@ materiali: >-
 
 
   Driver sviluppato personalmente per l'integrazione con il componente Dome di NINA.
-codice: "Qui trovi il driver di collegamento tra NINA e Shelly 2pm: \\[Dome
+codice: "Qui trovi il driver di collegamento tra NINA e Shelly 2pm: [Dome
   Scarzella](https://github.com/smassy197/Dome-Scarzella) "
 ---
 Il progetto nasce dall'esigenza di rendere l'osservatorio il più possibile autonomo e sicuro, soprattutto durante le sessioni di astrofotografia notturna e quando non è presidiato.

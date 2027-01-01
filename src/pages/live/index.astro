@@ -8,7 +8,7 @@ import Base from "../../layouts/Base.astro";
       <span class="eyebrow">SESSIONE IN CORSO</span>
       <span class="badge-live">● LIVE</span>
       <h2>Cosa sto riprendendo</h2>
-      <div class="image-container"><img id="sessione-img" alt="Schermata della sessione" /></div>
+      <div class="image-container"><img data-drive="sessione" alt="Schermata della sessione" /></div>
       <p class="media-caption" id="sessione-data"></p>
     </section>
 
@@ -19,7 +19,7 @@ import Base from "../../layouts/Base.astro";
       <div class="image-container">
         <img
           id="allsky-image"
-          data-allsky
+          data-drive="allsky"
           src={site.live.allsky}
           alt="Ultima immagine All Sky dell'osservatorio"
           loading="eager"
@@ -127,9 +127,6 @@ import Base from "../../layouts/Base.astro";
         const eta = Date.now() - new Date(json.sessione_aggiornata).getTime();
         const inCorso = eta < 5 * 60000;
         document.getElementById("sessione").hidden = !inCorso;
-        const img = document.getElementById("sessione-img");
-        const nuovo = `https://drive.google.com/thumbnail?id=${json.sessione_id}&sz=w1600&t=${encodeURIComponent(json.sessione_aggiornata)}`;
-        if (inCorso && img.src !== nuovo) img.src = nuovo;
         if (inCorso) {
           document.getElementById("sessione-data").textContent = "Schermata del " +
             new Date(json.sessione_aggiornata).toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" });

@@ -35,11 +35,11 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
 
     <div class="live-row">
     <a class="live-mini box" href="/live/">
-      <img data-allsky src={site.live.allsky} alt="Ultima immagine della camera All Sky" />
+      <img data-drive="allsky" src={site.live.allsky} alt="Ultima immagine della camera All Sky" />
       <span><strong>Il cielo in diretta</strong> <b id="mini-allsky-live" hidden>● LIVE</b><br />Guarda la All Sky e il meteo dell'osservatorio →</span>
     </a>
     <a class="live-mini box" href="/live/#sessione" id="mini-sessione" data-api={site.live.api} hidden>
-      <img alt="Schermata della sessione in corso" />
+      <img data-drive="sessione" alt="Schermata della sessione in corso" />
       <span><strong>Sessione in corso</strong> <b>● LIVE</b><br />Guarda cosa sto riprendendo →<br /><small></small></span>
     </a>
     </div>
@@ -54,9 +54,6 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
           const inCorso = Date.now() - data.getTime() < 5 * 60000;
           card.hidden = !inCorso;
           if (!inCorso) return;
-          const img = card.querySelector("img");
-          const nuovo = `https://drive.google.com/thumbnail?id=${json.sessione_id}&sz=w400&t=${encodeURIComponent(json.sessione_aggiornata)}`;
-          if (img.src !== nuovo) img.src = nuovo;
           card.querySelector("small").textContent = "Ore " + data.toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
         } catch (errore) {
           console.error(errore);

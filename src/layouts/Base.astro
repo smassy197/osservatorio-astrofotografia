@@ -25,7 +25,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body data-api={site.live.api}>
   <header class="site-header">
     <a class="brand" href="/"><span>✦</span> {site.siteName}</a>
     <nav>{menu.map(([url, nome]) => <a href={url} aria-current={path === url ? "page" : undefined}>{nome}</a>)}</nav>
@@ -47,11 +47,31 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     <p><a href="/admin/">Area riservata</a></p>
   </footer>
   <script>
-    const immagini = document.querySelectorAll<HTMLImageElement>("img[data-allsky]");
-    immagini.forEach((img) => {
-      const base = img.src;
-      setInterval(() => (img.src = base + (base.includes("?") ? "&" : "?") + "t=" + Date.now()), 60000);
-    });
+    // Immagini dal vivo: richieste allo script di Google solo quando cambiano
+    const api = document.body.dataset.api ?? "";
+    const immagini = Array.from(document.querySelectorAll<HTMLImageElement>("img[data-drive]"));
+    const visto: Record<string, string> = {};
+    async function aggiornaImmagini() {
+      try {
+        const stato = await (await fetch(api, { cache: "no-store" })).json();
+        for (const nome of ["allsky", "sessione"]) {
+          const elementi = immagini.filter((img) => img.dataset.drive === nome);
+          const quando = stato[nome === "allsky" ? "foto_aggiornata" : "sessione_aggiornata"];
+          if (!elementi.length || !quando || quando === visto[nome]) continue;
+          if (nome === "sessione" && Date.now() - new Date(quando).getTime() > 5 * 60000) continue;
+          const risposta = await (await fetch(api + "?img=" + nome, { cache: "no-store" })).json();
+          if (!risposta.data) continue;
+          elementi.forEach((img) => (img.src = "data:image/jpeg;base64," + risposta.data));
+          visto[nome] = quando;
+        }
+      } catch (errore) {
+        console.error(errore);
+      }
+    }
+    if (immagini.length) {
+      aggiornaImmagini();
+      setInterval(aggiornaImmagini, 30000);
+    }
   </script>
 </body>
 </html>

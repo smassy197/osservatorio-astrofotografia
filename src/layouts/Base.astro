@@ -54,15 +54,15 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     async function aggiornaImmagini() {
       try {
         const stato = await (await fetch(api, { cache: "no-store" })).json();
-        for (const nome of ["allsky", "sessione"]) {
+        await Promise.all(["allsky", "sessione"].map(async (nome) => {
           const elementi = immagini.filter((img) => img.dataset.drive === nome);
           const quando = stato[nome === "allsky" ? "foto_aggiornata" : "sessione_aggiornata"];
-          if (!elementi.length || !quando || quando === visto[nome]) continue;
+          if (!elementi.length || !quando || quando === visto[nome]) return;
           const risposta = await (await fetch(api + "?img=" + nome, { cache: "no-store" })).json();
-          if (!risposta.data) continue;
+          if (!risposta.data) return;
           elementi.forEach((img) => (img.src = "data:image/jpeg;base64," + risposta.data));
           visto[nome] = quando;
-        }
+        }));
       } catch (errore) {
         console.error(errore);
       } finally {

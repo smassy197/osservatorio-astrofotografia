@@ -58,7 +58,6 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
           const elementi = immagini.filter((img) => img.dataset.drive === nome);
           const quando = stato[nome === "allsky" ? "foto_aggiornata" : "sessione_aggiornata"];
           if (!elementi.length || !quando || quando === visto[nome]) continue;
-          if (nome === "sessione" && Date.now() - new Date(quando).getTime() > 5 * 60000) continue;
           const risposta = await (await fetch(api + "?img=" + nome, { cache: "no-store" })).json();
           if (!risposta.data) continue;
           elementi.forEach((img) => (img.src = "data:image/jpeg;base64," + risposta.data));
@@ -66,6 +65,8 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
         }
       } catch (errore) {
         console.error(errore);
+      } finally {
+        document.dispatchEvent(new Event("immagini-pronte"));
       }
     }
     if (immagini.length) {

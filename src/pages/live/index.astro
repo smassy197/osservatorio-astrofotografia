@@ -4,10 +4,15 @@ import Base from "../../layouts/Base.astro";
 ---
 
 <Base title={site.pagine.live.titolo} heading={site.pagine.live.titolo} intro={site.pagine.live.testo}>
+    <div class="stato" role="status">
+      <p id="stato-osservatorio">⏳ Caricamento immagini…</p>
+      <p id="stato-meteo">⏳ Collegamento alla stazione meteo…</p>
+    </div>
+
     <section class="allsky" id="sessione" hidden>
-      <span class="eyebrow">SESSIONE IN CORSO</span>
-      <span class="badge-live">● LIVE</span>
-      <h2>Cosa sto riprendendo</h2>
+      <span class="eyebrow" id="sessione-titolo">ULTIMA SESSIONE</span>
+      <span class="badge-live" id="sessione-live"></span>
+      <h2>Dalla sala di ripresa</h2>
       <div class="image-container"><img data-drive="sessione" alt="Schermata della sessione" /></div>
       <p class="media-caption" id="sessione-data"></p>
       <div class="dati-nina">
@@ -25,7 +30,7 @@ import Base from "../../layouts/Base.astro";
 
     <section class="allsky">
       <span class="eyebrow">TELECAMERA ALL SKY</span>
-      <h2>Il cielo sopra l'osservatorio <span class="badge-live" id="allsky-live" hidden>● LIVE</span></h2>
+      <h2>Il cielo sopra l'osservatorio <span class="badge-live" id="allsky-live"></span></h2>
 
       <div class="image-container">
         <img
@@ -116,6 +121,24 @@ import Base from "../../layouts/Base.astro";
 
 <script>
     const API = document.querySelector(".weather").dataset.api;
+    let immaginiPronte = false;
+    let osservatorio = null;
+    let meteo = null;
+
+    function riga(id, testo, attivo) {
+      const el = document.getElementById(id);
+      el.textContent = testo;
+      el.style.color = el.style.borderColor = attivo ? "#62c98b" : "#ff6b6b";
+    }
+
+    function mostraStato() {
+      if (immaginiPronte && osservatorio !== null) {
+        riga("stato-osservatorio", "● Collegamento all'osservatorio " + (osservatorio ? "Online" : "Offline"), osservatorio);
+      }
+      if (meteo !== null) {
+        riga("stato-meteo", "● Collegamento alla stazione meteo " + (meteo ? "Online" : "Offline"), meteo);
+      }
+    }
 
     function valore(dati, campo, decimali = 1) {
       const numero = Number(dati[campo]);
@@ -137,8 +160,18 @@ import Base from "../../layouts/Base.astro";
 
         const eta = Date.now() - new Date(json.sessione_aggiornata).getTime();
         const inCorso = eta < 5 * 60000;
-        document.getElementById("sessione").hidden = !inCorso;
-        if (inCorso) {
+        const segna = (id, attivo) => {
+          const el = document.getElementById(id);
+          el.textContent = attivo ? "● LIVE" : "● OFFLINE";
+          el.style.color = attivo ? "#62c98b" : "#ff6b6b";
+        };
+        segna("sessione-live", inCorso);
+        osservatorio = inCorso || Date.now() - new Date(json.foto_aggiornata).getTime() < 15 * 60000;
+        meteo = Date.now() - Number(json.last_update) * 1000 < 15 * 60000;
+        mostraStato();
+        document.getElementById("sessione-titolo").textContent = inCorso ? "SESSIONE IN CORSO" : "ULTIMA SESSIONE";
+        document.getElementById("sessione").hidden = !json.sessione_aggiornata;
+        if (json.sessione_aggiornata) {
           document.getElementById("sessione-data").textContent = "Schermata del " +
             new Date(json.sessione_aggiornata).toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" });
         }
@@ -156,7 +189,7 @@ import Base from "../../layouts/Base.astro";
         scrivi("stelle", numero(n.stelle, 0));
         scrivi("guida", n.guida || "--");
         scrivi("camera", numero(n.camera, 1, " °C"));
-        document.getElementById("allsky-live").hidden = !(Date.now() - new Date(json.foto_aggiornata).getTime() < 15 * 60000);
+        segna("allsky-live", Date.now() - new Date(json.foto_aggiornata).getTime() < 15 * 60000);
 
 if (json.foto_aggiornata) {
   const dataFoto = new Date(json.foto_aggiornata);
@@ -221,8 +254,8 @@ if (json.foto_aggiornata) {
             ? (Number(dati.dayRain_cm) * 10).toFixed(1)
             : "--") + " mm";
 
-        status.textContent = "● In diretta";
-        status.style.color = "#62c98b";
+        status.textContent = meteo ? "● In diretta" : "● Offline";
+        status.style.color = meteo ? "#62c98b" : "#ff6b6b";
 
         if (json.last_update) {
           const data = new Date(json.last_update * 1000);
@@ -236,6 +269,9 @@ if (json.foto_aggiornata) {
 
       } catch (errore) {
         console.error("Errore meteo:", errore);
+        immaginiPronte = true;
+        osservatorio = meteo = false;
+        mostraStato();
         status.textContent = "● Connessione non disponibile";
         status.style.color = "#e07878";
         document.getElementById("updated").textContent =
@@ -243,11 +279,14 @@ if (json.foto_aggiornata) {
       }
     }
 
+    document.addEventListener("immagini-pronte", () => { immaginiPronte = true; mostraStato(); }, { once: true });
     aggiornaMeteo();
     setInterval(aggiornaMeteo, 20000);
   </script>
 
-<style>.badge-live { margin-left: 10px; color: #62c98b; font-size: 0.85rem; font-weight: 700; }
+<style>.stato { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 0 10px; }
+.stato p { margin: 0; padding: 12px 18px; border: 1px solid #b88632; border-radius: 8px; color: #e8b65a; background: #101a2a; font-weight: 700; }
+.badge-live { margin-left: 10px; color: #62c98b; font-size: 0.85rem; font-weight: 700; }
 h2 {
   font-size: 1.8rem;
   margin: 10px 0 25px;

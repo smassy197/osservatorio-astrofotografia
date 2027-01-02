@@ -36,11 +36,11 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
     <div class="live-row">
     <a class="live-mini box" href="/live/">
       <img data-drive="allsky" src={site.live.allsky} alt="Ultima immagine della camera All Sky" />
-      <span><strong>Il cielo in diretta</strong> <b id="mini-allsky-live" hidden>● LIVE</b><br />Guarda la All Sky e il meteo dell'osservatorio →</span>
+      <span><strong>Il cielo in diretta</strong> <b id="mini-allsky-live"></b><br />Guarda la All Sky e il meteo dell'osservatorio →</span>
     </a>
     <a class="live-mini box" href="/live/#sessione" id="mini-sessione" data-api={site.live.api} hidden>
       <img data-drive="sessione" alt="Schermata della sessione in corso" />
-      <span><strong>Sessione in corso</strong> <b>● LIVE</b><br />Guarda cosa sto riprendendo →<br /><small></small></span>
+      <span><strong id="mini-titolo">Ultima sessione</strong> <b id="mini-sessione-live"></b><br />Guarda la ripresa →<br /><small></small></span>
     </a>
     </div>
 
@@ -49,12 +49,19 @@ const heroBackground = backgroundImage || "https://images.unsplash.com/photo-146
       async function aggiornaSessione() {
         try {
           const json = await (await fetch(card.dataset.api, { cache: "no-store" })).json();
-          document.getElementById("mini-allsky-live").hidden = !(Date.now() - new Date(json.foto_aggiornata).getTime() < 15 * 60000);
+          const segna = (id, attivo) => {
+            const el = document.getElementById(id);
+            el.textContent = attivo ? "● LIVE" : "● OFFLINE";
+            el.style.color = attivo ? "#62c98b" : "#ff6b6b";
+          };
+          segna("mini-allsky-live", Date.now() - new Date(json.foto_aggiornata).getTime() < 15 * 60000);
           const data = new Date(json.sessione_aggiornata);
           const inCorso = Date.now() - data.getTime() < 5 * 60000;
-          card.hidden = !inCorso;
-          if (!inCorso) return;
-          card.querySelector("small").textContent = "Ore " + data.toLocaleTimeString("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit" });
+          card.hidden = !json.sessione_aggiornata;
+          if (!json.sessione_aggiornata) return;
+          segna("mini-sessione-live", inCorso);
+          document.getElementById("mini-titolo").textContent = inCorso ? "Sessione in corso" : "Ultima sessione";
+          card.querySelector("small").textContent = data.toLocaleString("it-IT", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" });
         } catch (errore) {
           console.error(errore);
         }
